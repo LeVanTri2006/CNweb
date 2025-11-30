@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quản lý Người dùng - Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0f4c81",
+              accent: "#ff9933",
+              background: "#f3f3f5",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-background min-h-screen flex">
+    <aside
+      class="w-64 bg-primary text-white fixed h-full left-0 top-0 z-50 hidden lg:block"
+    >
+      <div class="p-6 border-b border-white/10">
+        <h1 class="text-xl font-bold">apexdesign.id.vn</h1>
+        <p class="text-xs text-white/70 mt-1">Admin Dashboard</p>
+      </div>
+      <nav class="p-4 space-y-2">
+        <a
+          href="admin-dashboard.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:bg-white/10"
+          ><i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard</a
+        >
+        <a
+          href="admin-tours.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:bg-white/10"
+          ><i data-lucide="map-pin" class="w-5 h-5"></i> Quản lý Tours</a
+        >
+        <a
+          href="admin-tickets.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:bg-white/10"
+          ><i data-lucide="ticket" class="w-5 h-5"></i> Quản lý Vé</a
+        >
+        <a
+          href="admin-bookings.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:bg-white/10"
+          ><i data-lucide="calendar" class="w-5 h-5"></i> Quản lý Đặt chỗ</a
+        >
+        <a
+          href="admin-users.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg bg-accent text-white shadow-md"
+          ><i data-lucide="users" class="w-5 h-5"></i> Người dùng</a
+        >
+        <a
+          href="admin-contacts.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:bg-white/10"
+          ><i data-lucide="message-square" class="w-5 h-5"></i> Liên hệ</a
+        >
+        <a
+          href="admin-content.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:bg-white/10"
+          ><i data-lucide="file-text" class="w-5 h-5"></i> Nội dung</a
+        >
+      </nav>
+    </aside>
+
+    <div class="flex-1 lg:ml-64">
+      <header
+        class="bg-white shadow-sm sticky top-0 z-40 px-6 py-4 flex justify-between items-center"
+      >
+        <h2 class="text-xl font-semibold text-gray-800">Quản lý Người dùng</h2>
+      </header>
+
+      <main class="p-6">
+        <div
+          class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-6"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="relative">
+              <i
+                data-lucide="search"
+                class="absolute left-3 top-3 w-4 h-4 text-gray-400"
+              ></i
+              ><input
+                type="text"
+                placeholder="Tìm người dùng..."
+                class="w-full pl-10 p-2 border rounded-lg"
+              />
+            </div>
+            <select class="p-2 border rounded-lg">
+              <option>Tất cả vai trò</option>
+              <option>Admin</option>
+              <option>User</option>
+            </select>
+            <select class="p-2 border rounded-lg">
+              <option>Tất cả trạng thái</option>
+              <option>Active</option>
+              <option>Blocked</option>
+            </select>
+          </div>
+        </div>
+
+        <div
+          class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden"
+        >
+          <table class="w-full text-left">
+            <thead class="bg-gray-50 border-b">
+              <tr>
+                <th class="p-4 font-medium text-gray-500">Người dùng</th>
+                <th class="p-4 font-medium text-gray-500">Email</th>
+                <th class="p-4 font-medium text-gray-500">SĐT</th>
+                <th class="p-4 font-medium text-gray-500">Vai trò</th>
+                <th class="p-4 font-medium text-gray-500">Ngày tham gia</th>
+                <th class="p-4 font-medium text-gray-500">Trạng thái</th>
+                <th class="p-4 text-right font-medium text-gray-500">
+                  Hành động
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y">
+              <tr class="hover:bg-gray-50">
+                <td class="p-4 flex items-center gap-3">
+                  <div
+                    class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center"
+                  >
+                    N
+                  </div>
+                  <span class="font-medium">Nguyễn Văn A</span>
+                </td>
+                <td class="p-4">nguyenvana@example.com</td>
+                <td class="p-4">0901234567</td>
+                <td class="p-4">
+                  <span class="px-2 py-1 bg-gray-100 rounded text-xs"
+                    >User</span
+                  >
+                </td>
+                <td class="p-4">10/11/2025</td>
+                <td class="p-4">
+                  <span
+                    class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs"
+                    >Active</span
+                  >
+                </td>
+                <td class="p-4 text-right">
+                  <button class="p-2 text-gray-500">
+                    <i data-lucide="pencil" class="w-4 h-4"></i></button
+                  ><button class="p-2 text-gray-500 hover:text-accent">
+                    <i data-lucide="lock" class="w-4 h-4"></i></button
+                  ><button class="p-2 text-gray-500 hover:text-red-600">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-4 flex items-center gap-3">
+                  <div
+                    class="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center"
+                  >
+                    A
+                  </div>
+                  <span class="font-medium">Admin User</span>
+                </td>
+                <td class="p-4">admin@apex.vn</td>
+                <td class="p-4">0909999999</td>
+                <td class="p-4">
+                  <span class="px-2 py-1 bg-primary text-white rounded text-xs"
+                    >Admin</span
+                  >
+                </td>
+                <td class="p-4">01/11/2025</td>
+                <td class="p-4">
+                  <span
+                    class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs"
+                    >Active</span
+                  >
+                </td>
+                <td class="p-4 text-right">
+                  <button class="p-2 text-gray-500">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

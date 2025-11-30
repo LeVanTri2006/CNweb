@@ -1,0 +1,178 @@
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><?php echo isset($pageTitle) ? $pageTitle : 'TravelHub - Du lịch trọn vẹn'; ?></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#0f4c81", // Xanh đậm (Nút tìm kiếm)
+                    accent: "#ff9933", // Cam (Nút Active)
+                },
+                fontFamily: {
+                    sans: ["Inter", "sans-serif"],
+                },
+            },
+        },
+    };
+    </script>
+
+    <style>
+    body {
+        font-family: "Inter", sans-serif;
+    }
+
+    /* Animation xoay viền nút gọi */
+    .rotating-border {
+        animation: spin-border 8s linear infinite;
+    }
+
+    @keyframes spin-border {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .group:hover .group-hover\:scale-110 {
+        transform: scale(1.1);
+    }
+
+    /* CSS cho icon trong input */
+    .input-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6b7280;
+        /* gray-500 */
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    /* Style cho Input để giống hình mẫu */
+    .search-input {
+        width: 100%;
+        padding-left: 3rem;
+        /* Chừa chỗ cho icon */
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        border-radius: 0.75rem;
+        /* Bo góc rounded-xl */
+        background-color: white;
+        color: #374151;
+        /* gray-700 */
+        outline: none;
+        border: 1px solid transparent;
+        transition: all 0.2s;
+    }
+
+    .search-input:focus {
+        ring: 2px;
+        ring-color: #ff9933;
+    }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col pt-16">
+    <nav class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <a href="index.php?act=home" class="flex items-center gap-2">
+                <div class="bg-primary p-2 rounded-lg">
+                    <i data-lucide="plane" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="text-primary font-bold text-lg">apexdesign.id.vn</span>
+            </a>
+
+            <div class="hidden md:flex gap-8">
+                <?php
+        $act_style = "text-primary font-medium border-b-2 border-primary";
+        $def_style = "text-gray-700 hover:text-primary transition-colors";
+    ?>
+
+                <a href="index.php?act=home" class="<?php echo ($act == 'home') ? $act_style : $def_style; ?>">
+                    Trang chủ
+                </a>
+
+                <a href="index.php?act=tours" class="<?php echo ($act == 'tours') ? $act_style : $def_style; ?>">
+                    Tour du lịch
+                </a>
+
+                <a href="index.php?act=tickets" class="<?php echo ($act == 'tickets') ? $act_style : $def_style; ?>">
+                    Vé vui chơi
+                </a>
+
+                <a href="index.php?act=flights" class="<?php echo ($act == 'flights') ? $act_style : $def_style; ?>">
+                    Vé máy bay
+                </a>
+
+                <a href="index.php?act=contact" class="<?php echo ($act == 'contact') ? $act_style : $def_style; ?>">
+                    Liên hệ
+                </a>
+            </div>
+            <div class="hidden md:flex items-center gap-4">
+                <?php
+            if(isset($_SESSION['role']) && ($_SESSION['role'] == 0)) {
+                $name = isset($_SESSION['name']) ? $_SESSION['name'] : "Bạn";
+                echo '<span class="text-gray-700 font-medium">Xin chào, '.$name.'</span>';
+                // ĐÃ SỬA: admin/logut.php -> logout.php
+                echo '<a href="admin/logout.php" class="px-5 py-2.5 border border-red-500 text-red-500 rounded-lg hover:bg-red-50 transition-colors font-medium">Đăng xuất</a>';
+            } else {
+        ?>
+                <a href="admin/login.php" class="text-primary font-bold hover:text-[#0d3f6b] transition-colors">Đăng
+                    nhập</a>
+                <a href="admin/register.php"
+                    class="px-5 py-2.5 bg-accent text-white rounded-lg hover:bg-[#e68a2e] transition-colors shadow-md font-medium">Đăng
+                    ký</a>
+                <?php } ?>
+            </div>
+
+            <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden">
+        <div class="bg-white w-3/4 h-full shadow-xl p-4 transform transition-transform">
+            <div class="flex justify-between items-center mb-8">
+                <span class="text-primary font-bold text-lg">Menu</span>
+                <button onclick="toggleMobileMenu()" class="p-2">
+                    <i data-lucide="x" class="w-6 h-6 text-gray-700"></i>
+                </button>
+            </div>
+            <div class="flex flex-col gap-4">
+                <a href="index.php?act=home" class="text-gray-700 font-medium py-2 border-b">Trang chủ</a>
+                <a href="index.php?act=tours" class="text-gray-700 font-medium py-2 border-b">Tour du lịch</a>
+                <a href="index.php?act=tickets" class="text-gray-700 font-medium py-2 border-b">Vé vui chơi</a>
+                <a href="index.php?act=flights" class="text-gray-700 font-medium py-2 border-b">Vé máy bay</a>
+                <a href="index.php?act=contact" class="text-gray-700 font-medium py-2 border-b">Liên hệ</a>
+
+                <?php if(isset($_SESSION['role']) && ($_SESSION['role'] == 0)) { ?>
+                <a href="admin/logout.php"
+                    class="text-center py-3 border border-red-500 text-red-500 rounded-lg hover:bg-red-50 font-bold bg-white mt-4">Đăng
+                    xuất</a>
+                <?php } else { ?>
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                    <a href="./login.php"
+                        class="text-center py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-bold bg-white">Đăng
+                        nhập</a>
+                    <a href="register.html"
+                        class="text-center py-3 bg-accent text-white rounded-lg hover:bg-[#e68a2e] font-bold shadow-md">Đăng
+                        ký</a>
+                </div>
+                <?php } ?>
+            </div>
+        </div>
+    </div>

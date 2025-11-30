@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết Vé - TravelHub</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#0f4c81", accent: "#ff9933" },
+            fontFamily: { sans: ["Inter", "sans-serif"] },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Modal Animation */
+      dialog {
+        padding: 0;
+        border: none;
+        border-radius: 0.75rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        max-width: 32rem;
+        width: 100%;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(2px);
+      }
+      dialog[open] {
+        animation: modalFadeIn 0.2s ease-out;
+      }
+      @keyframes modalFadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 min-h-screen flex flex-col pt-16">
+    <nav class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
+      <div
+        class="max-w-7xl mx-auto px-4 h-16 flex justify-between items-center"
+      >
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="bg-primary p-2 rounded-lg">
+            <i data-lucide="plane" class="text-white w-6 h-6"></i>
+          </div>
+          <span class="text-primary font-bold text-lg">apexdesign.id.vn</span>
+        </a>
+        <div class="hidden md:flex gap-8">
+          <a
+            href="index.html"
+            class="text-gray-700 hover:text-primary transition"
+            >Trang chủ</a
+          >
+          <a
+            href="tours.html"
+            class="text-gray-700 hover:text-primary transition"
+            >Tour du lịch</a
+          >
+          <a
+            href="tickets.html"
+            class="text-primary font-medium border-b-2 border-primary"
+            >Vé vui chơi</a
+          >
+          <a
+            href="flights.html"
+            class="text-gray-700 hover:text-primary transition"
+            >Vé máy bay</a
+          >
+          <a
+            href="contact.html"
+            class="text-gray-700 hover:text-primary transition"
+            >Liên hệ</a
+          >
+        </div>
+        <div class="hidden md:flex items-center gap-4">
+          <a
+            href="login.html"
+            class="text-primary font-bold hover:text-[#0d3f6b]"
+            >Đăng nhập</a
+          >
+          <a
+            href="register.html"
+            class="px-5 py-2.5 bg-accent text-white rounded-lg hover:bg-[#e68a2e] shadow-md font-medium"
+            >Đăng ký</a
+          >
+        </div>
+        <button class="md:hidden p-2">
+          <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="bg-white border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 py-4">
+        <a
+          href="tickets.html"
+          class="flex items-center gap-2 text-gray-600 hover:text-primary transition-colors"
+        >
+          <i data-lucide="chevron-left" class="w-5 h-5"></i
+          ><span>Quay lại danh sách vé</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-white pb-12">
+      <div class="max-w-7xl mx-auto px-4 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="lg:col-span-2 space-y-8">
+            <div>
+              <h1 class="text-3xl font-bold text-gray-900 mb-3">
+                Vé Sun World Bà Nà Hills
+              </h1>
+              <div class="flex items-center gap-3 text-sm">
+                <span
+                  class="bg-green-600 text-white px-2.5 py-1 rounded-md font-medium flex items-center gap-1"
+                >
+                  4.8 <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                </span>
+                <span class="text-gray-500 font-medium"
+                  >Tuyệt vời | 1542 đánh giá</span
+                >
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div
+                class="relative h-[400px] rounded-xl overflow-hidden shadow-lg group"
+              >
+                <img
+                  id="anh-chinh"
+                  src="https://images.unsplash.com/photo-1721921567589-8005106f35ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                />
+
+                <div class="absolute top-4 right-4 flex gap-2">
+                  <button
+                    class="bg-white/90 p-2 rounded-full shadow hover:bg-white transition"
+                  >
+                    <i data-lucide="share-2" class="w-5 h-5 text-gray-700"></i>
+                  </button>
+                  <button
+                    class="bg-white/90 p-2 rounded-full shadow hover:bg-white transition"
+                  >
+                    <i data-lucide="heart" class="w-5 h-5 text-gray-700"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+                <img
+                  onclick="doiAnh(this)"
+                  src="https://images.unsplash.com/photo-1721921567589-8005106f35ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                  class="w-24 h-20 object-cover rounded-lg cursor-pointer border-2 border-primary transition hover:opacity-100"
+                />
+                <img
+                  onclick="doiAnh(this)"
+                  src="https://images.unsplash.com/photo-1583339793403-3d9b001b6008?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                  class="w-24 h-20 object-cover rounded-lg cursor-pointer border-2 border-transparent opacity-70 transition hover:opacity-100 hover:border-primary"
+                />
+                <img
+                  onclick="doiAnh(this)"
+                  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                  class="w-24 h-20 object-cover rounded-lg cursor-pointer border-2 border-transparent opacity-70 transition hover:opacity-100 hover:border-primary"
+                />
+                <img
+                  onclick="doiAnh(this)"
+                  src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+                  class="w-24 h-20 object-cover rounded-lg cursor-pointer border-2 border-transparent opacity-70 transition hover:opacity-100 hover:border-primary"
+                />
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl shadow-sm border border-gray-100 p-6"
+            >
+              <div class="flex items-center gap-3 mb-4">
+                <span
+                  class="bg-accent text-white px-3 py-1 rounded-full text-sm font-medium"
+                  >Công viên giải trí</span
+                >
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex items-center gap-3 text-gray-600">
+                  <i data-lucide="map-pin" class="w-5 h-5 text-primary"></i>
+                  <span>Đà Nẵng</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-600">
+                  <i data-lucide="clock" class="w-5 h-5 text-primary"></i>
+                  <span>07:00 - 22:00</span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl shadow-sm border border-gray-100 p-6"
+            >
+              <h2 class="text-xl font-bold text-gray-900 mb-4">Mô tả</h2>
+              <p class="text-gray-600 leading-relaxed text-justify">
+                Sun World Bà Nà Hills là khu du lịch nghỉ dưỡng phức hợp hàng
+                đầu Việt Nam, nằm ở độ cao 1.487m so với mực nước biển. Nơi đây
+                sở hữu cầu Vàng nổi tiếng thế giới, cáp treo dài nhất thế giới,
+                khu vườn Pháp, làng Pháp và nhiều trò chơi giải trí hấp dẫn.
+              </p>
+            </div>
+
+            <div
+              class="bg-white rounded-xl shadow-sm border border-gray-100 p-6"
+            >
+              <h2 class="text-xl font-bold text-gray-900 mb-4">Điểm nổi bật</h2>
+              <ul class="space-y-3">
+                <li class="flex items-start gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-5 h-5 text-green-600 mt-0.5 shrink-0"
+                  ></i
+                  ><span class="text-gray-600"
+                    >Tham quan Cầu Vàng - biểu tượng du lịch nổi tiếng</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-5 h-5 text-green-600 mt-0.5 shrink-0"
+                  ></i
+                  ><span class="text-gray-600"
+                    >Trải nghiệm cáp treo dài nhất và cao nhất thế giới</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-5 h-5 text-green-600 mt-0.5 shrink-0"
+                  ></i
+                  ><span class="text-gray-600"
+                    >Khám phá Làng Pháp với kiến trúc châu Âu cổ kính</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <i
+                    data-lucide="check"
+                    class="w-5 h-5 text-green-600 mt-0.5 shrink-0"
+                  ></i
+                  ><span class="text-gray-600"
+                    >Vui chơi tại Fantasy Park - công viên trong nhà lớn nhất
+                    VN</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div
+                class="bg-white rounded-xl shadow-sm border border-gray-100 p-6"
+              >
+                <h3
+                  class="font-bold text-gray-900 mb-4 flex items-center gap-2"
+                >
+                  <i
+                    data-lucide="check-circle"
+                    class="text-green-600 w-5 h-5"
+                  ></i>
+                  Vé bao gồm
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600">
+                  <li class="flex gap-2">
+                    <i
+                      data-lucide="check"
+                      class="w-4 h-4 text-green-600 shrink-0"
+                    ></i>
+                    Vé tham quan Sun World
+                  </li>
+                  <li class="flex gap-2">
+                    <i
+                      data-lucide="check"
+                      class="w-4 h-4 text-green-600 shrink-0"
+                    ></i>
+                    Vé cáp treo khứ hồi
+                  </li>
+                  <li class="flex gap-2">
+                    <i
+                      data-lucide="check"
+                      class="w-4 h-4 text-green-600 shrink-0"
+                    ></i>
+                    Vé vào cửa Fantasy Park
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="bg-white rounded-xl shadow-sm border border-gray-100 p-6"
+              >
+                <h3
+                  class="font-bold text-gray-900 mb-4 flex items-center gap-2"
+                >
+                  <i data-lucide="x-circle" class="text-red-600 w-5 h-5"></i>
+                  Không bao gồm
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600">
+                  <li class="flex gap-2">
+                    <i
+                      data-lucide="x"
+                      class="w-4 h-4 text-red-600 shrink-0"
+                    ></i>
+                    Chi phí ăn uống
+                  </li>
+                  <li class="flex gap-2">
+                    <i
+                      data-lucide="x"
+                      class="w-4 h-4 text-red-600 shrink-0"
+                    ></i>
+                    Trò chơi có thưởng
+                  </li>
+                  <li class="flex gap-2">
+                    <i
+                      data-lucide="x"
+                      class="w-4 h-4 text-red-600 shrink-0"
+                    ></i>
+                    Xe đưa đón
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl shadow-sm border border-gray-100 p-6"
+            >
+              <h2 class="text-xl font-bold text-gray-900 mb-4">
+                Thông tin quan trọng
+              </h2>
+              <div class="space-y-3 text-sm text-gray-600">
+                <div class="flex gap-3">
+                  <i
+                    data-lucide="ticket"
+                    class="w-5 h-5 text-primary shrink-0"
+                  ></i>
+                  <div>
+                    <span class="font-medium text-gray-900">Hiệu lực vé:</span>
+                    Vé có hiệu lực trong 1 ngày kể từ ngày sử dụng
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <i
+                    data-lucide="users"
+                    class="w-5 h-5 text-primary shrink-0"
+                  ></i>
+                  <div>
+                    <span class="font-medium text-gray-900">Độ tuổi:</span> Trẻ
+                    em dưới 1m miễn phí, 1m-1m3 tính vé trẻ em
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <i
+                    data-lucide="map-pin"
+                    class="w-5 h-5 text-primary shrink-0"
+                  ></i>
+                  <div>
+                    <span class="font-medium text-gray-900">Địa chỉ:</span> Hoà
+                    Ninh, Hoà Vang, Đà Nẵng
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <i
+                    data-lucide="clock"
+                    class="w-5 h-5 text-primary shrink-0"
+                  ></i>
+                  <div>
+                    <span class="font-medium text-gray-900">Giờ mở cửa:</span>
+                    Thứ 2 - CN: 07:00 - 22:00
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl shadow-sm border border-gray-100 p-6"
+            >
+              <h2 class="text-xl font-bold text-gray-900 mb-4">
+                Chính sách hủy vé
+              </h2>
+              <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                <li>Miễn phí 100% nếu hủy trước 24 giờ</li>
+                <li>Hoàn lại 50% nếu hủy trước 12 giờ</li>
+                <li>
+                  Không hoàn lại nếu hủy trong vòng 12 giờ trước giờ sử dụng
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="bg-white rounded-xl shadow-sm border border-gray-100 p-6"
+            >
+              <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold text-gray-900">
+                  Đánh giá từ khách hàng
+                </h2>
+                <div class="flex items-center gap-1">
+                  <i
+                    data-lucide="star"
+                    class="w-5 h-5 fill-yellow-400 text-yellow-400"
+                  ></i
+                  ><span class="font-bold">4.8</span>
+                  <span class="text-gray-500 font-normal">(1542)</span>
+                </div>
+              </div>
+              <div class="space-y-6">
+                <div class="border-b border-gray-100 pb-4">
+                  <div class="flex justify-between items-start mb-2">
+                    <div class="flex gap-3">
+                      <div
+                        class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-primary font-bold"
+                      >
+                        H
+                      </div>
+                      <div>
+                        <p class="font-bold text-gray-900 text-sm">Hoàng Nam</p>
+                        <div class="flex text-yellow-400 gap-0.5">
+                          <i data-lucide="star" class="w-3 h-3 fill-current"></i
+                          ><i
+                            data-lucide="star"
+                            class="w-3 h-3 fill-current"
+                          ></i
+                          ><i
+                            data-lucide="star"
+                            class="w-3 h-3 fill-current"
+                          ></i
+                          ><i
+                            data-lucide="star"
+                            class="w-3 h-3 fill-current"
+                          ></i
+                          ><i
+                            data-lucide="star"
+                            class="w-3 h-3 fill-current"
+                          ></i>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="text-xs text-gray-400">20/11/2025</span>
+                  </div>
+                  <p class="text-sm text-gray-600">
+                    Tuyệt vời! Vé được xác nhận nhanh, không phải xếp hàng mua
+                    vé.
+                  </p>
+                </div>
+              </div>
+              <button
+                class="w-full mt-4 py-2.5 border border-gray-200 text-gray-600 font-medium rounded-lg hover:bg-gray-50 transition"
+              >
+                Xem tất cả đánh giá
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-1">
+            <div
+              class="sticky top-24 bg-white rounded-xl shadow-lg border border-gray-100 p-6"
+            >
+              <div class="mb-5 pb-5 border-b border-gray-100">
+                <p class="text-sm text-gray-500 mb-1">Giá vé</p>
+                <div class="flex items-baseline gap-1">
+                  <span class="text-3xl font-bold text-accent">750.000đ</span>
+                  <span class="text-sm text-gray-500">/ người lớn</span>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1.5"
+                    >Ngày sử dụng</label
+                  >
+                  <div class="relative">
+                    <i
+                      data-lucide="calendar"
+                      class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+                    ></i>
+                    <select
+                      id="date-select"
+                      class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none bg-white text-sm"
+                    >
+                      <option value="">Chọn ngày...</option>
+                      <option value="2025-12-01">01/12/2025</option>
+                      <option value="2025-12-02">02/12/2025</option>
+                      <option value="2025-12-03">03/12/2025</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1.5"
+                    >Người lớn</label
+                  >
+                  <div
+                    class="flex items-center border border-gray-300 rounded-lg h-10 overflow-hidden"
+                  >
+                    <button
+                      onclick="doiSoLuong('adult', -1)"
+                      class="w-10 h-full flex items-center justify-center bg-gray-50 hover:bg-gray-100 border-r border-gray-300 transition"
+                    >
+                      <i data-lucide="minus" class="w-4 h-4"></i>
+                    </button>
+                    <input
+                      type="text"
+                      id="adult-qty"
+                      value="1"
+                      readonly
+                      class="flex-1 text-center font-medium outline-none bg-white h-full"
+                    />
+                    <button
+                      onclick="doiSoLuong('adult', 1)"
+                      class="w-10 h-full flex items-center justify-center bg-gray-50 hover:bg-gray-100 border-l border-gray-300 transition"
+                    >
+                      <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    class="flex justify-between text-sm font-medium text-gray-700 mb-1.5"
+                  >
+                    <span>Trẻ em</span>
+                    <span class="text-xs text-gray-500 font-normal"
+                      >70% giá vé</span
+                    >
+                  </label>
+                  <div
+                    class="flex items-center border border-gray-300 rounded-lg h-10 overflow-hidden"
+                  >
+                    <button
+                      onclick="doiSoLuong('child', -1)"
+                      class="w-10 h-full flex items-center justify-center bg-gray-50 hover:bg-gray-100 border-r border-gray-300 transition"
+                    >
+                      <i data-lucide="minus" class="w-4 h-4"></i>
+                    </button>
+                    <input
+                      type="text"
+                      id="child-qty"
+                      value="0"
+                      readonly
+                      class="flex-1 text-center font-medium outline-none bg-white h-full"
+                    />
+                    <button
+                      onclick="doiSoLuong('child', 1)"
+                      class="w-10 h-full flex items-center justify-center bg-gray-50 hover:bg-gray-100 border-l border-gray-300 transition"
+                    >
+                      <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  class="bg-gray-50 p-3 rounded-lg border border-gray-100 mt-2"
+                >
+                  <div class="flex justify-between text-sm mb-1 text-gray-600">
+                    <span id="adults-summary">Người lớn (1)</span>
+                    <span class="font-medium text-gray-900" id="adults-price"
+                      >750.000đ</span
+                    >
+                  </div>
+                  <div
+                    class="flex justify-between text-sm mb-1 text-gray-600 hidden"
+                    id="children-row"
+                  >
+                    <span id="children-summary">Trẻ em (0)</span>
+                    <span class="font-medium text-gray-900" id="children-price"
+                      >0đ</span
+                    >
+                  </div>
+                  <div
+                    class="border-t border-gray-200 pt-2 flex justify-between items-center mt-2"
+                  >
+                    <span class="font-bold text-gray-900">Tổng cộng</span>
+                    <span id="total-price" class="font-bold text-xl text-accent"
+                      >750.000đ</span
+                    >
+                  </div>
+                </div>
+
+                <button
+                  onclick="moModal()"
+                  class="w-full py-3.5 bg-accent text-white font-bold rounded-xl hover:bg-[#e68a2e] transition shadow-lg transform active:scale-95"
+                >
+                  Đặt vé ngay
+                </button>
+              </div>
+
+              <div
+                class="mt-6 pt-6 border-t border-gray-100 text-center space-y-3"
+              >
+                <p class="text-xs text-gray-400">HOẶC LIÊN HỆ QUA</p>
+                <div class="grid grid-cols-2 gap-3">
+                  <a
+                    href="tel:1900xxxx"
+                    class="flex flex-col items-center justify-center p-3 border rounded-lg hover:bg-blue-50 transition group"
+                    ><i
+                      data-lucide="phone"
+                      class="w-5 h-5 text-primary mb-1"
+                    ></i
+                    ><span class="text-xs font-medium">Hotline</span></a
+                  >
+                  <a
+                    href="mailto:abc@gmail.com"
+                    class="flex flex-col items-center justify-center p-3 border rounded-lg hover:bg-blue-50 transition group"
+                    ><i
+                      data-lucide="mail"
+                      class="w-5 h-5 text-blue-500 mb-1"
+                    ></i
+                    ><span class="text-xs font-medium">Email</span></a
+                  >
+                </div>
+              </div>
+
+              <div class="mt-4 text-center">
+                <p
+                  class="text-xs text-gray-500 flex items-center justify-center gap-1"
+                >
+                  <i
+                    data-lucide="check-circle"
+                    class="w-3 h-3 text-green-600"
+                  ></i>
+                  Miễn phí hủy trong 24h
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="booking-dialog">
+      <div class="bg-white w-full h-full flex flex-col">
+        <div
+          class="px-6 py-4 border-b flex justify-between items-center bg-white sticky top-0 z-10"
+        >
+          <h3 class="text-lg font-bold text-gray-900">Đặt vé</h3>
+          <button
+            onclick="dongModal()"
+            class="text-gray-400 hover:text-gray-600 transition p-1 rounded-full hover:bg-gray-100"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="p-6 overflow-y-auto max-h-[70vh]">
+          <div class="bg-gray-50 border border-gray-100 rounded-lg p-4 mb-6">
+            <h4 class="font-bold text-gray-700 mb-3 text-sm uppercase">
+              Thông tin vé
+            </h4>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                <span class="text-gray-500">Tên vé:</span
+                ><span class="font-medium text-gray-900"
+                  >Vé Sun World Bà Nà Hills</span
+                >
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Ngày sử dụng:</span
+                ><span class="font-medium text-gray-900" id="modal-date"
+                  >...</span
+                >
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Số lượng:</span
+                ><span class="font-medium text-gray-900" id="modal-qty"
+                  >...</span
+                >
+              </div>
+              <div class="border-t border-gray-200 my-2"></div>
+              <div class="flex justify-between">
+                <span class="font-bold text-gray-700">Tổng cộng:</span
+                ><span class="font-bold text-accent text-lg" id="modal-total"
+                  >...</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <form
+            id="booking-form"
+            class="space-y-4"
+            onsubmit="event.preventDefault(); submitBooking();"
+          >
+            <h4 class="font-bold text-gray-700 text-sm uppercase mb-2">
+              Thông tin liên hệ
+            </h4>
+            <div>
+              <label class="block text-sm mb-1 text-gray-700"
+                >Họ và tên <span class="text-red-500">*</span></label
+              ><input
+                type="text"
+                required
+                class="w-full px-4 py-2 border rounded-lg focus:ring-1 focus:ring-primary outline-none text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-sm mb-1 text-gray-700"
+                >Email <span class="text-red-500">*</span></label
+              ><input
+                type="email"
+                required
+                class="w-full px-4 py-2 border rounded-lg focus:ring-1 focus:ring-primary outline-none text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-sm mb-1 text-gray-700"
+                >SĐT <span class="text-red-500">*</span></label
+              ><input
+                type="tel"
+                required
+                class="w-full px-4 py-2 border rounded-lg focus:ring-1 focus:ring-primary outline-none text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-sm mb-1 text-gray-700">Ghi chú</label
+              ><textarea
+                rows="2"
+                class="w-full px-4 py-2 border rounded-lg focus:ring-1 focus:ring-primary outline-none text-sm resize-none"
+              ></textarea>
+            </div>
+            <div class="bg-blue-50 p-3 rounded-lg flex gap-2 items-start">
+              <input type="checkbox" required id="terms" class="mt-1" /><label
+                for="terms"
+                class="text-sm text-gray-600"
+                >Đồng ý với
+                <a href="#" class="text-primary hover:underline">điều khoản</a
+                >.</label
+              >
+            </div>
+          </form>
+        </div>
+
+        <div class="p-6 border-t bg-gray-50 flex gap-3 mt-auto">
+          <button
+            onclick="dongModal()"
+            class="flex-1 py-2.5 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-100"
+          >
+            Hủy
+          </button>
+          <button
+            onclick="document.getElementById('booking-form').requestSubmit()"
+            class="flex-1 py-2.5 bg-accent text-white font-bold rounded-lg hover:bg-[#e68a2e]"
+          >
+            Xác nhận
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <footer
+      class="bg-gray-900 text-gray-300 py-8 mt-auto text-center border-t border-gray-800"
+    >
+      <p class="text-sm">© 2025 apexdesign.id.vn. Bảo lưu mọi quyền.</p>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+
+      // 1. Logic Ảnh
+      const anhChinh = document.getElementById("anh-chinh");
+      function doiAnh(el) {
+        document.querySelectorAll("#gallery-thumbs img").forEach((img) => {
+          img.classList.remove("border-primary", "opacity-100");
+          img.classList.add("border-transparent", "opacity-70");
+        });
+        el.classList.remove("border-transparent", "opacity-70");
+        el.classList.add("border-primary", "opacity-100");
+        anhChinh.src = el.src;
+      }
+
+      // 2. Logic Giá
+      const GIA_VE = 750000;
+      const GIA_VE_TRE = 750000 * 0.7;
+
+      function doiSoLuong(loai, delta) {
+        const input = document.getElementById(loai + "-qty");
+        let val = parseInt(input.value) + delta;
+        if (loai === "adult" && val < 1) val = 1;
+        if (loai === "child" && val < 0) val = 0;
+        input.value = val;
+        tinhTien();
+      }
+
+      function tinhTien() {
+        const slLon = parseInt(document.getElementById("adult-qty").value);
+        const slNho = parseInt(document.getElementById("child-qty").value);
+        const tong = slLon * GIA_VE + slNho * GIA_VE_TRE;
+
+        document.getElementById(
+          "adults-summary"
+        ).innerText = `Người lớn (${slLon})`;
+        document.getElementById("adults-price").innerText =
+          (slLon * GIA_VE).toLocaleString("vi-VN") + "đ";
+
+        const rowTre = document.getElementById("children-row");
+        if (slNho > 0) {
+          rowTre.classList.remove("hidden");
+          document.getElementById(
+            "children-summary"
+          ).innerText = `Trẻ em (${slNho})`;
+          document.getElementById("children-price").innerText =
+            (slNho * GIA_VE_TRE).toLocaleString("vi-VN") + "đ";
+        } else {
+          rowTre.classList.add("hidden");
+        }
+        document.getElementById("total-price").innerText =
+          tong.toLocaleString("vi-VN") + "đ";
+      }
+
+      // 3. Logic Modal
+      const modal = document.getElementById("booking-dialog");
+
+      function moModal() {
+        const ngay = document.getElementById("date-select").value;
+        if (!ngay) {
+          alert("Vui lòng chọn ngày!");
+          return;
+        }
+
+        const slLon = document.getElementById("adult-qty").value;
+        const slNho = document.getElementById("child-qty").value;
+        const tong = document.getElementById("total-price").innerText;
+
+        document.getElementById("modal-date").innerText = ngay
+          .split("-")
+          .reverse()
+          .join("/");
+        document.getElementById("modal-qty").innerText =
+          `${slLon} người lớn` + (slNho > 0 ? `, ${slNho} trẻ em` : "");
+        document.getElementById("modal-total").innerText = tong;
+
+        modal.showModal();
+      }
+
+      function dongModal() {
+        modal.close();
+      }
+
+      function submitBooking() {
+        alert(
+          "🎉 Đặt vé thành công! Mã vé #TK" + Math.floor(Math.random() * 9999)
+        );
+        dongModal();
+        document.getElementById("booking-form").reset();
+      }
+
+      tinhTien(); // Init
+    </script>
+  </body>
+</html>
