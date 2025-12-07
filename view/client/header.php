@@ -97,9 +97,9 @@
 
             <div class="hidden md:flex gap-8">
                 <?php
-        $act_style = "text-primary font-medium border-b-2 border-primary";
-        $def_style = "text-gray-700 hover:text-primary transition-colors";
-    ?>
+                        $act_style = "text-primary font-medium border-b-2 border-primary";
+                        $def_style = "text-gray-700 hover:text-primary transition-colors";
+                ?>
 
                 <a href="index.php?act=home" class="<?php echo ($act == 'home') ? $act_style : $def_style; ?>">
                     Trang chủ
