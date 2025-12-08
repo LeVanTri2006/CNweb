@@ -136,4 +136,11 @@
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    function insert_booking($id_user,$id_tour, $ho_ten, $email, $so_dien_thoai, $dia_chi, $ngay_di, $so_nguoi_lon, $so_tre_em, $tong_tien, $ghi_chu){
+    $conn = connectdb();
+    $sql = "INSERT INTO bang_dat_tour(id_user,id_tour, ho_ten, email, so_dien_thoai, dia_chi, ngay_khoi_hanh, so_nguoi_lon, so_tre_em, tong_tien, ghi_chu) 
+            VALUES ('$id_user','$id_tour', '$ho_ten', '$email', '$so_dien_thoai', '$dia_chi', '$ngay_di', '$so_nguoi_lon', '$so_tre_em', '$tong_tien', '$ghi_chu')";
+    $conn->exec($sql);
+}
 ?>

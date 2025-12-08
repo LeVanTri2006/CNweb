@@ -11,6 +11,12 @@
         if((isset($user))&&(is_array($user))){
             $_SESSION['role']=$user['role'];
             $_SESSION['name']=$user['name'];
+            $_SESSION['id']=$user['id'];
+            // Kiểm tra xem có yêu cầu quay lại trang cũ không (Lấy từ thẻ input hidden form gửi lên)
+        if(isset($_POST['redirect']) && !empty($_POST['redirect'])){
+            header('Location: ' . $_POST['redirect']);
+            exit();
+        }
             if($user['role']==1){
             header('Location:../index.php?act=admin-dashboard');
             exit();
@@ -103,6 +109,10 @@
                     </p>
 
                     <form action="<?php $_SERVER['PHP_SELF']?>" method="POST" class="space-y-4">
+                        <?php if(isset($_GET['redirect'])): ?>
+                        <input type="hidden" name="redirect"
+                            value="<?php echo htmlspecialchars($_GET['redirect']); ?>" />
+                        <?php endif; ?>
                         <div>
                             <label class="block text-gray-700 mb-2 text-sm">Email <span
                                     class="text-red-500">*</span></label>

@@ -87,10 +87,29 @@
                 <a href="index.php?act=contact" class="text-gray-700 hover:text-primary transition-colors">Liên hệ</a>
             </div>
             <div class="hidden md:flex items-center gap-4">
+                <?php if (isset($_SESSION['name']) && !empty($_SESSION['name'])): ?>
+
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500">Xin chào,</p>
+                        <p class="font-bold text-primary"><?= $_SESSION['name'] ?></p>
+                    </div>
+
+                    <a href="admin/logout.php"
+                        class="text-sm text-red-500 hover:text-red-700 border border-red-200 px-3 py-1.5 rounded-lg hover:bg-red-50 transition">
+                        <i data-lucide="log-out" class="w-4 h-4 inline-block"></i>
+                    </a>
+                </div>
+
+                <?php else: ?>
+
                 <a href="admin/login.php" class="text-primary font-bold hover:text-[#0d3f6b]">Đăng nhập</a>
                 <a href="admin/register.php"
-                    class="px-5 py-2.5 bg-accent text-white rounded-lg hover:bg-[#e68a2e] shadow-md font-medium">Đăng
-                    ký</a>
+                    class="px-5 py-2.5 bg-accent text-white rounded-lg hover:bg-[#e68a2e] shadow-md font-medium">
+                    Đăng ký
+                </a>
+
+                <?php endif; ?>
             </div>
             <button class="md:hidden p-2">
                 <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
@@ -548,27 +567,33 @@
                     </div>
                 </div>
 
-                <form id="confirm-form" class="space-y-4" onsubmit="event.preventDefault(); submitBooking();">
+                <form id="confirm-form" action="index.php?act=book-tour" method="post" class="space-y-4">
                     <h4 class="font-bold text-gray-800">Thông tin liên hệ</h4>
+
+                    <input type="hidden" name="id_tour" value="<?= $tour_detail['id'] ?>">
+                    <input type="hidden" name="ngay_khoi_hanh" id="hidden_ngay_khoi_hanh">
+                    <input type="hidden" name="so_nguoi_lon" id="hidden_so_nguoi_lon">
+                    <input type="hidden" name="so_tre_em" id="hidden_so_tre_em">
+                    <input type="hidden" name="tong_tien" id="hidden_tong_tien">
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Họ và tên <span
                                 class="text-red-500">*</span></label>
-                        <input type="text" required placeholder="Nhập họ và tên đầy đủ"
+                        <input type="text" required placeholder="Nhập họ và tên đầy đủ" name="ho_ten"
                             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition" />
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Email <span
                                 class="text-red-500">*</span></label>
-                        <input type="email" required placeholder="example@email.com"
+                        <input type="email" required placeholder="example@email.com" name="email"
                             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition" />
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Số điện thoại <span
                                 class="text-red-500">*</span></label>
-                        <input type="tel" required placeholder="0123456789"
+                        <input type="tel" required placeholder="0123456789" name="so_dien_thoai"
                             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition" />
                     </div>
 
@@ -576,12 +601,13 @@
                         <label class="block text-sm font-medium text-gray-700 mb-1">Địa chỉ <span
                                 class="text-red-500">*</span></label>
                         <input type="text" required placeholder="Số nhà, đường, quận/huyện, tỉnh/thành phố"
+                            name="dia_chi"
                             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition" />
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Ghi chú</label>
-                        <textarea rows="3" placeholder="Yêu cầu đặc biệt, chế độ ăn, vấn đề sức khỏe..."
+                        <textarea rows="3" placeholder="Yêu cầu đặc biệt, chế độ ăn, vấn đề sức khỏe..." name="ghi_chu"
                             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition resize-none"></textarea>
                     </div>
 
@@ -592,19 +618,21 @@
                             <a href="#" class="text-primary hover:underline">điều khoản và điều kiện</a>
                             của công ty</label>
                     </div>
+
+                    <div class="p-6 border-t bg-gray-50 flex gap-3">
+                        <button onclick="closeBookingModal()"
+                            class="flex-1 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 font-medium transition">
+                            Hủy
+                        </button>
+                        <button type="submit" name="btn_dat_tour" value="1"
+                            class="flex-1 py-2.5 bg-accent text-white rounded-lg hover:bg-[#e68a2e] font-bold shadow-md transition">
+                            Xác nhận đặt tour
+                        </button>
+                    </div>
                 </form>
             </div>
 
-            <div class="p-6 border-t bg-gray-50 flex gap-3">
-                <button onclick="closeBookingModal()"
-                    class="flex-1 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 font-medium transition">
-                    Hủy
-                </button>
-                <button onclick="document.getElementById('confirm-form').requestSubmit()"
-                    class="flex-1 py-2.5 bg-accent text-white rounded-lg hover:bg-[#e68a2e] font-bold shadow-md transition">
-                    Xác nhận đặt tour
-                </button>
-            </div>
+
         </div>
     </div>
 
@@ -721,41 +749,56 @@
     }
 
     // ==========================================
-    // 3. LOGIC MODAL & BOOKING
+    // 3. LOGIC MODAL & BOOKING (ĐÃ CẬP NHẬT)
     // ==========================================
-    function openBookingModal() {
-        const dateInput = document.getElementById("booking-date");
-        const date = dateInput.value;
+    const isLoggedIn = <?= (isset($_SESSION['id']) && $_SESSION['id'] > 0) ? 'true' : 'false' ?>;
 
-        if (!date) {
+    function openBookingModal() {
+        if (!isLoggedIn) {
+            const confirmLogin = confirm("Bạn cần đăng nhập để đặt tour. Bạn có muốn đăng nhập ngay không?");
+            if (confirmLogin) {
+                // Lấy đường dẫn hiện tại của tour để sau khi login thì quay lại đúng chỗ này
+                const currentUrl = encodeURIComponent(window.location.href);
+
+                // Chuyển hướng sang trang đăng nhập kèm theo link quay về
+                // Giả sử file đăng nhập của bạn là admin/login.php
+                window.location.href = `admin/login.php?redirect=${currentUrl}`;
+            }
+            return;
+        }
+        const dateInput = document.getElementById("booking-date");
+        const dateValue = dateInput.value;
+
+        // 1. Validate ngày
+        if (!dateValue) {
             alert("Vui lòng chọn ngày khởi hành trước!");
             dateInput.focus();
             return;
         }
 
-        // Sync Data từ Sidebar vào Modal Summary
-        const adults = document.getElementById("adults-count").value;
-        const children = document.getElementById("children-count").value;
-        const total = document.getElementById("total-price").innerText;
+        // 2. Lấy dữ liệu từ Sidebar
+        const adults = parseInt(document.getElementById("adults-count").value);
+        const children = parseInt(document.getElementById("children-count").value);
 
-        // Cập nhật thông tin trong Modal
-        // 1. Tên tour (Lấy từ PHP)
-        const tourNameElement = document.querySelector(
-            "#booking-modal .bg-gray-50 .text-right"); // Chọn phần tử tên tour trong modal
-        if (tourNameElement) {
-            tourNameElement.innerText = "<?= $tour_detail['ten_tour'] ?>";
-        }
+        // Tính toán lại tổng tiền (Số thực để gửi vào DB)
+        const totalRaw = (adults * PRICE_ADULT) + (children * PRICE_CHILD);
 
-        // 2. Ngày đi
-        document.getElementById("modal-date").innerText = date.split("-").reverse().join("/");
+        // Format tiền để hiển thị (Text)
+        const totalFormatted = totalRaw.toLocaleString("vi-VN") + "đ";
 
-        // 3. Số lượng khách
-        document.getElementById("modal-guests").innerText =
-            `${adults} người lớn` + (children > 0 ? `, ${children} trẻ em` : "");
+        // 3. Cập nhật Giao diện hiển thị (Cho khách xem)
+        document.getElementById("modal-date").innerText = dateValue.split("-").reverse().join("/");
+        document.getElementById("modal-guests").innerText = `${adults} người lớn` + (children > 0 ?
+            `, ${children} trẻ em` : "");
+        document.getElementById("modal-total").innerText = totalFormatted;
 
-        // 4. Tổng tiền
-        document.getElementById("modal-total").innerText = total;
+        // 4. QUAN TRỌNG: Cập nhật giá trị vào INPUT HIDDEN (Để gửi đi)
+        document.getElementById("hidden_ngay_khoi_hanh").value = dateValue;
+        document.getElementById("hidden_so_nguoi_lon").value = adults;
+        document.getElementById("hidden_so_tre_em").value = children;
+        document.getElementById("hidden_tong_tien").value = totalRaw; // Gửi số nguyên (VD: 5000000)
 
+        // Hiển thị modal
         document.getElementById("booking-modal").classList.add("active");
     }
 
@@ -763,42 +806,7 @@
         document.getElementById("booking-modal").classList.remove("active");
     }
 
-    function submitBooking() {
-        // Validation form cơ bản
-        const form = document.getElementById('confirm-form');
-        if (!form.checkValidity()) {
-            form.reportValidity();
-            return;
-        }
-
-        // Giả lập loading
-        const btn = document.querySelector('#booking-modal button[onclick*="requestSubmit"]');
-        const originalText = btn.innerText;
-
-        btn.innerText = "Đang xử lý...";
-        btn.disabled = true;
-        btn.classList.add("opacity-70", "cursor-not-allowed");
-
-        setTimeout(() => {
-            alert(
-                "🎉 Đặt tour thành công! Mã đơn hàng của bạn là #BK" +
-                Math.floor(Math.random() * 10000) +
-                "\nChúng tôi sẽ liên hệ lại sớm để xác nhận."
-            );
-            closeBookingModal();
-
-            // Reset trạng thái nút
-            btn.innerText = originalText;
-            btn.disabled = false;
-            btn.classList.remove("opacity-70", "cursor-not-allowed");
-
-            // Reset form
-            document.getElementById("confirm-form").reset();
-        }, 1500);
-
-        // Lưu ý: Để xử lý đặt tour thật, bạn cần tạo form action gửi về controller 'admin-bookings' 
-        // hoặc dùng AJAX gửi dữ liệu đi.
-    }
+    // Lưu ý: Đã xóa hàm submitBooking() cũ vì bây giờ Form sẽ submit trực tiếp theo kiểu truyền thống (Reload trang).
 
     // ==========================================
     // 4. KHỞI TẠO

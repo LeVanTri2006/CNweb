@@ -52,6 +52,35 @@ if (strpos($act, 'admin-') === false) {
             }
             $viewFile= "view/client/tours-detail.php";
             break;   
+        case 'book-tour':
+            if (!isset($_SESSION['id'])) {
+        echo "<script>
+                alert('Phiên đăng nhập đã hết hạn hoặc chưa cập nhật. Vui lòng đăng nhập lại!'); 
+                window.location.href='admin/login.php';
+              </script>";
+        exit(); // Dừng ngay lập tức, không cho chạy xuống đoạn insert bên dưới
+    }
+            if(isset($_POST['btn_dat_tour']) && ($_POST['btn_dat_tour'])){
+                $id_user=$_SESSION['id'];
+                $id_tour = $_POST['id_tour'];
+                $ho_ten = $_POST['ho_ten'];
+                $email = $_POST['email'];
+                $so_dien_thoai = $_POST['so_dien_thoai'];
+                $dia_chi = $_POST['dia_chi'];
+                $ghi_chu = $_POST['ghi_chu'];
+                // Xử lý ngày tháng (chuyển về định dạng Y-m-d cho MySQL)
+                $ngay_khoi_hanh = date('Y-m-d', strtotime($_POST['ngay_khoi_hanh']));
+                
+                $so_nguoi_lon = $_POST['so_nguoi_lon'];
+                $so_tre_em = $_POST['so_tre_em'];
+                $tong_tien = $_POST['tong_tien']; 
+
+                // Gọi hàm model (nhớ include model chứa hàm này)
+                insert_booking($id_user,$id_tour, $ho_ten, $email, $so_dien_thoai, $dia_chi, $ngay_khoi_hanh, $so_nguoi_lon, $so_tre_em, $tong_tien, $ghi_chu);
+                
+                echo "<script>alert('Đặt tour thành công!'); window.location.href='index.php';</script>";
+            }
+            break;
         case 'contact':
             $pageTitle = "Liên hệ với chúng tôi";
             $viewFile = "view/client/contact.php";
