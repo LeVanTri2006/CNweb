@@ -1,0 +1,5 @@
+{
+    "require": {
+        "sepay/sepay-pg": "^1.0"
+    }
+}

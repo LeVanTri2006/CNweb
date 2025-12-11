@@ -5,6 +5,8 @@ ob_start();
 include "model/connectdb.php";
 include "model/user.php";
 include "model/tours.php";
+include "config_sepay.php";
+use SePay\Builders\CheckoutBuilder;
 
 
 $act = isset($_GET['act']) ? $_GET['act'] : 'home';
@@ -76,11 +78,91 @@ if (strpos($act, 'admin-') === false) {
                 $tong_tien = $_POST['tong_tien']; 
 
                 // Gọi hàm model (nhớ include model chứa hàm này)
-                insert_booking($id_user,$id_tour, $ho_ten, $email, $so_dien_thoai, $dia_chi, $ngay_khoi_hanh, $so_nguoi_lon, $so_tre_em, $tong_tien, $ghi_chu);
+                $booking_id=insert_booking($id_user,$id_tour, $ho_ten, $email, $so_dien_thoai, $dia_chi, $ngay_khoi_hanh, $so_nguoi_lon, $so_tre_em, $tong_tien, $ghi_chu);
                 
-                echo "<script>alert('Đặt tour thành công!'); window.location.href='index.php';</script>";
+                // Chuyển hướng sang xử lý thanh toán SePay
+                header("Location: index.php?act=sepay_checkout&id=" . $booking_id);
+                exit();
             }
             break;
+        case 'sepay_checkout':
+        if(isset($_GET['id']) && $_GET['id'] > 0){
+            $id_booking = $_GET['id'];
+            
+            // 1. Lấy thông tin đơn hàng từ DB (Cần hàm get_booking_by_id ở model/tours.php như câu trả lời trước)
+            $booking = get_booking_by_id($id_booking); 
+            
+            if(isset($_GET['id']) && $_GET['id'] > 0){
+                $id_booking = $_GET['id'];
+                
+                // Lấy thông tin đơn hàng
+                $booking = get_booking_by_id($id_booking); 
+                
+                if($booking){
+                    try {
+                        $sepay = getSePayClient();
+
+                        // 1. Tạo dữ liệu thanh toán
+                        $checkoutData = CheckoutBuilder::make()
+                            ->paymentMethod('BANK_TRANSFER')
+                            ->currency('VND')
+                            ->orderInvoiceNumber('DH' . $booking['id'])
+                            ->orderAmount($booking['tong_tien'])
+                            ->operation('PURCHASE')
+                            ->orderDescription('Thanh toan ma tour DH ' . $booking['id'])
+                            ->build();
+
+                        // 2. Lấy môi trường hiện tại (sandbox/live) từ cấu hình
+                        $env = $sepay->getEnvironment();
+
+                        // 3. Sinh mã HTML của Form
+                        // Tham số thứ 3 là các thuộc tính HTML của thẻ <form>
+                        // Ta thêm 'id' để JS nhận diện và 'no_submit_button' để ẩn nút bấm đi
+                        $formHtml = $sepay->checkout()->generateFormHtml(
+                            $checkoutData, 
+                            $env, 
+                            ['id' => 'sepay_form', 'no_submit_button' => true]
+                        );
+
+                        // 4. Xuất HTML ra trình duyệt
+                        echo '<!DOCTYPE html>
+                        <html>
+                        <head>
+                            <meta charset="UTF-8">
+                            <title>Đang chuyển hướng...</title>
+                            <style>
+                                body { font-family: sans-serif; text-align: center; padding-top: 100px; }
+                                .loader { border: 5px solid #f3f3f3; border-top: 5px solid #3498db; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 20px auto; }
+                                @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+                            </style>
+                        </head>
+                        <body>';
+                        
+                        // Hiển thị form (đang bị ẩn nút)
+                        echo $formHtml;
+                        
+                        // Hiển thị biểu tượng loading
+                        echo '<div class="loader"></div>';
+                        echo '<h3>Đang chuyển hướng đến cổng thanh toán an toàn...</h3>';
+                        echo '<p>Vui lòng không tắt trình duyệt.</p>';
+
+                        // 5. Script tự động Submit Form
+                        // SDK có sẵn hàm hỗ trợ sinh script này
+                        echo $sepay->checkout()->generateAutoSubmitScript('sepay_form');
+                        
+                        echo '</body></html>';
+                        exit(); // Dừng xử lý để đảm bảo chỉ hiện trang này
+                        
+                    } catch (Exception $e) {
+                        echo "Lỗi tạo thanh toán: " . $e->getMessage();
+                    }
+                } else {
+                    echo "Không tìm thấy đơn hàng.";
+                }
+            }
+        }
+    
+        break;
         case 'contact':
             $pageTitle = "Liên hệ với chúng tôi";
             $viewFile = "view/client/contact.php";

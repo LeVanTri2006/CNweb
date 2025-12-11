@@ -142,5 +142,24 @@
     $sql = "INSERT INTO bang_dat_tour(id_user,id_tour, ho_ten, email, so_dien_thoai, dia_chi, ngay_khoi_hanh, so_nguoi_lon, so_tre_em, tong_tien, ghi_chu) 
             VALUES ('$id_user','$id_tour', '$ho_ten', '$email', '$so_dien_thoai', '$dia_chi', '$ngay_di', '$so_nguoi_lon', '$so_tre_em', '$tong_tien', '$ghi_chu')";
     $conn->exec($sql);
-}
+    return $conn->lastInsertId();
+    }
+
+    // 1. Hàm lấy 1 booking
+    function get_booking_by_id($id){
+        $conn = connectdb();
+        $stmt = $conn->prepare("SELECT * FROM bang_dat_tour WHERE id = $id");
+        $stmt->execute();
+        $stmt->setFetchMode(PDO::FETCH_ASSOC);
+        $result = $stmt->fetchAll();
+        return isset($result[0]) ? $result[0] : null;
+    }
+
+    // 2. Hàm update trạng thái
+    function update_payment_status($id, $status){
+        $conn = connectdb();
+        $sql = "UPDATE bang_dat_tour SET trang_thai_thanh_toan = '$status' WHERE id = '$id'";
+        $conn->exec($sql);
+    }
+
 ?>

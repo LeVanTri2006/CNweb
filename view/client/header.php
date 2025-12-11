@@ -1,6 +1,26 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="apple-touch-icon" sizes="57x57" href="../../ico/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../../ico/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../../ico/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../ico/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114 " href="../../ico/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120 " href="../../ico/apple-icon-120x120.png ">
+    <link rel="apple-touch-icon" sizes="144x144" href="../../ico/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../../ico/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../ico/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../ico/android-icon-192x192.png">
+    <link rel="icon" type="image/png " sizes="32x32" href="../../ico/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../ico/favicon-96x96.png">
+    <link rel="biểu tượng" loại="hình ảnh/png" kích thước="16x16" href="../../ico/favicon-16x16.png">
+    <link rel="bản kê khai" href="../../ico/manifest.json">
+    <meta name="msapplication-TileColor" nội dung="#ffffff">
+    <meta name="msapplication-TileImage" nội dung="./ico/ms-icon-144x144.png">
+    <meta name="theme-color" nội dung="#ffffff">
+
+
+
     <title><?php echo isset($pageTitle) ? $pageTitle : 'TravelHub - Du lịch trọn vẹn'; ?></title>
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -165,7 +185,7 @@
                     xuất</a>
                 <?php } else { ?>
                 <div class="grid grid-cols-2 gap-3 mt-4">
-                    <a href="./login.php"
+                    <a href="../../login.php"
                         class="text-center py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-bold bg-white">Đăng
                         nhập</a>
                     <a href="register.html"
