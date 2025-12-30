@@ -24,7 +24,7 @@
     </div>
 
     <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 ">
             <div class="relative">
                 <i data-lucide="search" class="absolute left-3 top-3 w-4 h-4 text-gray-400"></i>
                 <input type="text" id="search-input" onkeyup="filterBookings()"
@@ -41,7 +41,7 @@
 
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         <table class="w-full text-left">
-            <thead class="bg-gray-50 border-b">
+            <thead class="bg-gray-50 border-b border-gray-200">
                 <tr>
                     <th class="p-4 font-medium text-gray-500">Mã đơn</th>
                     <th class="p-4 font-medium text-gray-500">Khách hàng</th>

@@ -17,10 +17,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard - Admin</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="assets/css/main.css" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
     @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+
 
     body {
         font-family: "Inter", sans-serif;
@@ -64,19 +66,7 @@
         background: #aaa;
     }
     </style>
-    <script>
-    tailwind.config = {
-        theme: {
-            extend: {
-                colors: {
-                    primary: "#0f4c81",
-                    accent: "#ff9933",
-                    background: "#f3f3f5",
-                },
-            },
-        },
-    };
-    </script>
+
 </head>
 
 <body class="bg-background min-h-screen flex">
@@ -120,6 +110,11 @@
             <a href="index.php?act=admin-content"
                 class="flex items-center gap-3 px-4 py-3 rounded-lg <?php echo ($act == 'admin-content') ? $style_active : $style_default; ?>">
                 <i data-lucide="file-text" class="w-5 h-5"></i> Nội dung
+            </a>
+            <a href="view/admin/cleanup.php"
+                onclick="return confirm('CẢNH BÁO: Hành động này sẽ xóa vĩnh viễn các ảnh không dùng trong Database. Bạn nên backup thư mục uploads trước. Tiếp tục?');"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg text-white/80 hover:bg-white/10 transition-colors duration-200">
+                <i data-lucide="trash-2" class="w-5 h-5"></i> Dọn dẹp ảnh rác
             </a>
         </nav>
     </aside>

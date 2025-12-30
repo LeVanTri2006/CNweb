@@ -310,6 +310,7 @@
                 class="px-5 py-2.5 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition">
                 Quay lại
             </a>
+            <input type="hidden" name="anh_dai_dien_cu" value="<?= $getone['anh_dai_dien'] ?>">
             <input type="hidden" name="id" value="<?= $id?>">
             <button type="submit" name="edit_tour" value="1"
                 class="px-6 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-[#0d3f6b] shadow-md transition transform active:scale-95">

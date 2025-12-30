@@ -27,7 +27,7 @@
 
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         <table class="w-full text-left">
-            <thead class="bg-gray-50 border-b">
+            <thead class="bg-gray-50 border-b border-gray-200">
                 <tr>
                     <th class="p-4 font-medium text-gray-500">Ảnh</th>
                     <th class="p-4 font-medium text-gray-500">Tên Tour</th>
@@ -51,10 +51,10 @@
                                 : 'bg-gray-100 text-gray-700';
 
                     $link_edit = "index.php?act=admin-edit_tour&id=" . $ht['id'];
-                    $link_delete = "index.php?act=del_tour&id=" . $ht['id'];
+                    $link_delete = "index.php?act=admin-del_tour&id=" . $ht['id'];
                     
                     echo '
-                    <tr class="hover:bg-gray-50">
+                    <tr class="hover:bg-gray-50 border-gray-200">
                     <td class="p-4">
                         <img src="'.$ht['anh_dai_dien'].'"
                             class="w-16 h-16 object-cover rounded-lg" />

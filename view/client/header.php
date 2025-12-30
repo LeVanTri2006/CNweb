@@ -22,28 +22,14 @@
 
 
     <title><?php echo isset($pageTitle) ? $pageTitle : 'TravelHub - Du lịch trọn vẹn'; ?></title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="./assets/css/main.css" rel="stylesheet">
 
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
         rel="stylesheet" />
 
-    <script>
-    tailwind.config = {
-        theme: {
-            extend: {
-                colors: {
-                    primary: "#0f4c81", // Xanh đậm (Nút tìm kiếm)
-                    accent: "#ff9933", // Cam (Nút Active)
-                },
-                fontFamily: {
-                    sans: ["Inter", "sans-serif"],
-                },
-            },
-        },
-    };
-    </script>
+
 
     <style>
     body {

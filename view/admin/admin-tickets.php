@@ -22,7 +22,7 @@
 
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         <table class="w-full text-left">
-            <thead class="bg-gray-50 border-b">
+            <thead class="bg-gray-50 border-b border-gray-200">
                 <tr>
                     <th class="p-4 font-medium text-gray-500">Ảnh</th>
                     <th class="p-4 font-medium text-gray-500">Tên Vé</th>
@@ -36,7 +36,7 @@
                 </tr>
             </thead>
             <tbody class="divide-y">
-                <tr class="hover:bg-gray-50">
+                <tr class="hover:bg-gray-50 border-gray-200">
                     <td class="p-4">
                         <img src="https://images.unsplash.com/photo-1594138804019-d7c0c93b2b5e?w=400"
                             class="w-16 h-16 object-cover rounded-lg" />

@@ -18,7 +18,7 @@
                 </h2>
                 <div class="space-y-6">
                     <div class="flex items-start gap-4">
-                        <div class="bg-primary p-3 rounded-lg flex-shrink-0">
+                        <div class="bg-primary p-3 rounded-lg shrink-0">
                             <i data-lucide="phone" class="w-6 h-6 text-white"></i>
                         </div>
                         <div>
@@ -28,7 +28,7 @@
                         </div>
                     </div>
                     <div class="flex items-start gap-4">
-                        <div class="bg-primary p-3 rounded-lg flex-shrink-0">
+                        <div class="bg-primary p-3 rounded-lg shrink-0">
                             <i data-lucide="mail" class="w-6 h-6 text-white"></i>
                         </div>
                         <div>
@@ -38,7 +38,7 @@
                         </div>
                     </div>
                     <div class="flex items-start gap-4">
-                        <div class="bg-primary p-3 rounded-lg flex-shrink-0">
+                        <div class="bg-primary p-3 rounded-lg shrink-0">
                             <i data-lucide="map-pin" class="w-6 h-6 text-white"></i>
                         </div>
                         <div>

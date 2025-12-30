@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* Cấu hình Theme trực tiếp bằng CSS (Tính năng mới của v4) */
+@theme {
+  --color-primary: #0f4c81; /* Màu xanh đậm của bạn */
+  --color-accent: #ff9933; /* Màu cam của bạn */
+  --font-sans: "Inter", sans-serif;
+
+  /* Các animation tùy chỉnh */
+  --animate-spin-slow: spin-border 8s linear infinite;
+
+  @keyframes spin-border {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* Các class tùy chỉnh khác nếu cần */
+.rotating-border {
+  animation: var(--animate-spin-slow);
+}
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}

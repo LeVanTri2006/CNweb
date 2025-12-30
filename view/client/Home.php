@@ -1,7 +1,8 @@
 <section class="relative min-h-[700px] flex items-center justify-center">
     <div class="absolute inset-0">
         <video autoplay loop muted playsinline class="w-full h-full object-cover">
-            <source src="<?php echo BASE_URL; ?>/123.mp4" type="video/mp4" />
+            <source src="https://res.cloudinary.com/dh569ymfn/video/upload/v1766951922/123_wpodql.mp4"
+                type="video/mp4" />
         </video>
         <div class="absolute inset-0 bg-black/5"></div>
     </div>

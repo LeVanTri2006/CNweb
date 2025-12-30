@@ -1,10 +1,7 @@
 <?php
-// CNweb/api/sepay_webhook.php
-
-// 1. Load cấu hình và database
 require_once '../config_sepay.php';
 include "../model/connectdb.php";
-include "../model/tours.php"; // Chứa hàm get_booking_by_id và update_payment_status
+include "../model/tours.php"; 
 
 try {
     // 2. Nhận dữ liệu JSON từ SePay gửi qua
