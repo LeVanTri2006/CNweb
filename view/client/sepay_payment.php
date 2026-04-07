@@ -65,12 +65,30 @@
                         `;
                     // Chuyển hướng sau 2 giây
                     setTimeout(() => {
-                        window.location.href = 'index.php?act=home';
+                        window.location.href = 'index.php?act=my-orders';
                     }, 2000);
                 }
             })
             .catch(err => console.error("Lỗi:", err));
     }, checkInterval);
+
+    function checkPaymentStatus(orderId) {
+        setInterval(() => {
+            fetch(`../../api/check_payment.php?order_id=${orderId}`)
+                .then(response => response.json())
+                .then(data => {
+                    // NẾU THANH TOÁN THÀNH CÔNG
+                    if (data.status === 'success' || data.status === 'paid') {
+                        alert("Thanh toán thành công! Đang chuyển hướng...");
+
+                        // --- DÒNG QUAN TRỌNG ĐỂ CHUYỂN TRANG ---
+                        window.location.href = 'my-orders.php';
+                        // ---------------------------------------
+                    }
+                })
+                .catch(error => console.error('Lỗi:', error));
+        }, 2000); // Kiểm tra mỗi 2 giây
+    }
     </script>
 </body>
 

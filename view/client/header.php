@@ -26,10 +26,9 @@
 
     <script src="https://unpkg.com/lucide@latest"></script>
 
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
         rel="stylesheet" />
-
-
 
     <style>
     body {
@@ -128,6 +127,16 @@
                 </a>
             </div>
             <div class="hidden md:flex items-center gap-4">
+
+                <a href="index.php?act=my-orders" class="hover:text-blue-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="color: red;"
+                        fill="currentColor" class="bi bi-cart2" viewBox="0 0 16 16">
+                        <path
+                            d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5M3.14 5l1.25 5h8.22l1.25-5zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0m9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0" />
+                    </svg>
+                </a>
+
+
                 <?php
             if(isset($_SESSION['role']) && ($_SESSION['role'] == 0)) {
                 $name = isset($_SESSION['name']) ? $_SESSION['name'] : "Bạn";
@@ -164,6 +173,10 @@
                 <a href="index.php?act=tickets" class="text-gray-700 font-medium py-2 border-b">Vé vui chơi</a>
                 <a href="index.php?act=flights" class="text-gray-700 font-medium py-2 border-b">Vé máy bay</a>
                 <a href="index.php?act=contact" class="text-gray-700 font-medium py-2 border-b">Liên hệ</a>
+                <a href="index.php?act=my-orders" class="text-gray-700 font-medium py-2 border-b">
+                    Đơn hàng
+                </a>
+
 
                 <?php if(isset($_SESSION['role']) && ($_SESSION['role'] == 0)) { ?>
                 <a href="admin/logout.php"

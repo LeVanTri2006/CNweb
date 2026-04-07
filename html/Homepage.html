@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
@@ -270,7 +270,7 @@
           class="w-full h-full object-cover"
         >
           <source
-            src="./243698_medium (online-video-cutter.com).mp4"
+            src="https://res.cloudinary.com/dh569ymfn/video/upload/v1766951922/123_wpodql.mp4"
             type="video/mp4"
           />
         </video>
@@ -342,7 +342,7 @@
                 <i data-lucide="calendar" class="input-icon"></i>
                 <input
                   type="text"
-                  onfocus="(this.type='date')"
+                  onfocus="this.type = 'date'"
                   placeholder="Ngày đi"
                   class="search-input"
                 />
@@ -351,7 +351,7 @@
                 <i data-lucide="calendar" class="input-icon"></i>
                 <input
                   type="text"
-                  onfocus="(this.type='date')"
+                  onfocus="this.type = 'date'"
                   placeholder="Ngày về"
                   class="search-input"
                 />
@@ -374,7 +374,7 @@
                 <i data-lucide="calendar" class="input-icon"></i>
                 <input
                   type="text"
-                  onfocus="(this.type='date')"
+                  onfocus="this.type = 'date'"
                   placeholder="Ngày khởi hành"
                   class="search-input"
                 />
@@ -406,7 +406,7 @@
                 <i data-lucide="calendar" class="input-icon"></i>
                 <input
                   type="text"
-                  onfocus="(this.type='date')"
+                  onfocus="this.type = 'date'"
                   placeholder="Ngày sử dụng"
                   class="search-input"
                 />
@@ -1045,7 +1045,7 @@
             "active",
             "bg-[#ff9933]",
             "text-white",
-            "shadow-lg"
+            "shadow-lg",
           );
           btn.classList.add("bg-white", "text-gray-700", "hover:bg-gray-100");
         });
@@ -1060,13 +1060,13 @@
         activeBtn.classList.remove(
           "bg-white",
           "text-gray-700",
-          "hover:bg-gray-100"
+          "hover:bg-gray-100",
         );
         activeBtn.classList.add(
           "active",
           "bg-[#ff9933]",
           "text-white",
-          "shadow-lg"
+          "shadow-lg",
         );
       }
 

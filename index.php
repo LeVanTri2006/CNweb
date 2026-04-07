@@ -15,17 +15,17 @@ $act = isset($_GET['act']) ? $_GET['act'] : 'home';
 // --- Logic CLIENT ---
 if (strpos($act, 'admin-') === false) { 
     
-    // 1. Xử lý logic và đặt tiêu đề TRƯỚC khi gọi header
+    
     switch ($act) {
         case 'home':
-            $pageTitle = "Trang chủ - TravelHub"; // Đặt tên cho tab trình duyệt
-            $viewFile = "view/client/Home.php";   // Lưu tên file view vào biến tạm
+            $pageTitle = "Trang chủ - TravelHub"; 
+            $viewFile = "view/client/Home.php";   
             break;
             
         case 'tours':
             $getall=getall_tours();
             $pageTitle = "Danh sách Tour - TravelHub";
-            // Gọi model lấy dữ liệu tour nếu cần
+            
             $viewFile = "view/client/tours.php";
             break;
         case 'tours-detail':
@@ -61,7 +61,7 @@ if (strpos($act, 'admin-') === false) {
                 alert('Phiên đăng nhập đã hết hạn hoặc chưa cập nhật. Vui lòng đăng nhập lại!'); 
                 window.location.href='admin/login.php';
               </script>";
-        exit(); // Dừng ngay lập tức, không cho chạy xuống đoạn insert bên dưới
+        exit(); 
     }
             if(isset($_POST['btn_dat_tour']) && ($_POST['btn_dat_tour'])){
                 $id_user=$_SESSION['id'];
@@ -71,17 +71,17 @@ if (strpos($act, 'admin-') === false) {
                 $so_dien_thoai = $_POST['so_dien_thoai'];
                 $dia_chi = $_POST['dia_chi'];
                 $ghi_chu = $_POST['ghi_chu'];
-                // Xử lý ngày tháng (chuyển về định dạng Y-m-d cho MySQL)
+                
                 $ngay_khoi_hanh = date('Y-m-d', strtotime($_POST['ngay_khoi_hanh']));
                 
                 $so_nguoi_lon = $_POST['so_nguoi_lon'];
                 $so_tre_em = $_POST['so_tre_em'];
                 $tong_tien = $_POST['tong_tien']; 
 
-                // Gọi hàm model (nhớ include model chứa hàm này)
+                
                 $booking_id=insert_booking($id_user,$id_tour, $ho_ten, $email, $so_dien_thoai, $dia_chi, $ngay_khoi_hanh, $so_nguoi_lon, $so_tre_em, $tong_tien, $ghi_chu);
                 
-                // Chuyển hướng sang xử lý thanh toán SePay
+                
                 header("Location: index.php?act=sepay_checkout&id=" . $booking_id);
                 exit();
             }
@@ -105,23 +105,22 @@ if (strpos($act, 'admin-') === false) {
                     $ten_tour_str = substr($ten_tour_str, 0, 25) . '...';
                     }
 
-                    // 1. Chuẩn bị dữ liệu để truyền sang View
+                    
                     $ngan_hang = 'TPBank'; 
                     $so_tai_khoan = '65938915249'; 
                     $chu_tai_khoan = 'TRAVELHUB';
                     
-                    // Tạo nội dung chuyển khoản: DH + Mã đơn
+                    
                     $noi_dung_ck = 'Thanh toán '.$ten_tour_str.' với mã tour DH' . $booking['id'];
                     
                     
-                    // Tạo Link QR Code
+                    
                     $qr_url = "https://qr.sepay.vn/img?bank=$ngan_hang&acc=$so_tai_khoan&amount={$booking['tong_tien']}&des=" . urlencode($noi_dung_ck) . "&template=compact";
 
-                    // 2. Gọi file View hiển thị
-                    // Các biến $booking, $qr_url... ở trên sẽ được dùng trong file này
+                  
                     include "view/client/sepay_payment.php";
 
-                    // 3. Dừng xử lý để không hiện Header/Footer mặc định của web (vì trang thanh toán thường đứng riêng)
+                    
                     exit(); 
                 } else {
                     echo "Không tìm thấy đơn hàng.";
@@ -130,18 +129,12 @@ if (strpos($act, 'admin-') === false) {
             break;
         case 'order-status':
             if (isset($_GET['id']) && $_GET['id'] > 0) {
-                // 1. Lấy ID đơn hàng
                 $id_booking = $_GET['id'];
                 
-                // 2. Gọi file view vừa tạo
                 include "view/client/order-status.php";
                 
-                // 3. Dừng chương trình tại đây
-                // Lý do: File view này đã có thẻ <html>, <head> riêng.
-                // Nếu không có exit(), nó sẽ tiếp tục chạy xuống dưới và include thêm header/footer chung của web gây vỡ giao diện.
                 exit(); 
             } else {
-                // Nếu không có ID thì về trang chủ
                 header("Location: index.php");
                 exit();
             }
@@ -157,14 +150,27 @@ if (strpos($act, 'admin-') === false) {
         case 'flights':
             $pageTitle = "Vé Máy Bay - TravelHub";
             $viewFile = "view/client/flights.php";
-            break;   
+            break;
+        case 'my-orders':
+            
+            if (!isset($_SESSION['id'])) {
+                header("Location: admin/login.php");
+                exit();
+            }
+            
+            include_once "model/booking.php";
+            $my_orders = getBookingsByUserId($_SESSION['id']);
+            
+            $pageTitle = "Đơn hàng của tôi - TravelHub";
+            $viewFile = "view/client/my-orders.php";
+            break;
         default:
             $pageTitle = "Trang chủ - TravelHub";
             $viewFile = "view/client/home.php";
             break;
     }
 
-    // 2. Lắp ráp giao diện theo thứ tự
+    
     include "view/client/header.php"; 
     include $viewFile;                
     include "view/client/footer.php"; 
@@ -186,7 +192,7 @@ if (strpos($act, 'admin-') === false) {
         $dia_diem = $_POST['dia_diem'];
         $thoi_gian = $_POST['thoi_gian'];
         $gia_nguoi_lon = $_POST['gia'];
-        $gia_tre_em = 0; // Hoặc lấy từ $_POST nếu có
+        $gia_tre_em = 0;
         $danh_muc = $_POST['danh_muc'];
         $danh_gia = $_POST['danh_gia'];
         $so_luot_danh_gia = $_POST['so_luot_danh_gia'];
@@ -197,22 +203,21 @@ if (strpos($act, 'admin-') === false) {
         $do_tuoi_toi_thieu = $_POST['do_tuoi_toi_thieu'];
         $chinh_sach_huy = $_POST['chinh_sach_huy'];
 
-        // 2. XỬ LÝ ẢNH ĐẠI DIỆN (Thay thế đoạn move_uploaded_file cũ)
-        // Gọi hàm tối ưu: Tự động đổi tên, resize, nén WebP
+        
         $ten_anh_moi = upload_and_optimize_image($_FILES['anh_dai_dien'], "uploads/", null);
         
         if ($ten_anh_moi) {
-            // Database của bạn đang lưu kèm chữ "uploads/", nên ta ghép vào cho đồng bộ
+            
             $anh_dai_dien = "uploads/" . $ten_anh_moi;
         } else {
-            $anh_dai_dien = ""; // Không có ảnh hoặc lỗi
+            $anh_dai_dien = ""; 
         }
 
-        // 3. Chèn vào Database
+        
         $id_tour_moi = insert_tours($ten_tour, $dia_diem, $thoi_gian, $gia_nguoi_lon, $gia_tre_em, $danh_muc, $anh_dai_dien, $danh_gia, $so_luot_danh_gia, $so_nguoi_toi_da, $mo_ta_chi_tiet, $diem_khoi_hanh, $diem_ket_thuc, $do_tuoi_toi_thieu, $chinh_sach_huy);
 
         if($id_tour_moi){
-            // --- Xử lý các thông tin phụ (Giữ nguyên logic cũ) ---
+            
 
             // A. Điểm nổi bật
             if(isset($_POST['diem_noi_bat'])){
@@ -286,7 +291,7 @@ if (strpos($act, 'admin-') === false) {
        try {
            delete_tour($_GET['id']);
        } catch (PDOException $e) {
-           // Mã lỗi 23000 là lỗi ràng buộc khóa ngoại
+          
            if ($e->getCode() == '23000') {
                echo "<script>
                    alert('Không thể xóa Tour này vì đang có Khách đặt (Booking) hoặc dữ liệu liên quan!\\nHãy xóa Booking trước hoặc chỉ Ẩn tour đi.');
@@ -294,7 +299,7 @@ if (strpos($act, 'admin-') === false) {
                </script>";
                exit();
            } else {
-               // Các lỗi khác
+               
                echo "Lỗi: " . $e->getMessage();
                exit();
            }
@@ -322,29 +327,26 @@ if (strpos($act, 'admin-') === false) {
                 $do_tuoi_toi_thieu = $_POST['do_tuoi_toi_thieu'];
                 $chinh_sach_huy = $_POST['chinh_sach_huy'];
 
-                // 2. XỬ LÝ ẢNH ĐẠI DIỆN (QUAN TRỌNG)
-                // Lấy tên ảnh cũ từ input hidden (Bạn phải thêm input này ở file view/admin/admin-edit_tour.php)
+                
                 $anh_cu_full = isset($_POST['anh_dai_dien_cu']) ? $_POST['anh_dai_dien_cu'] : "";
                 
-                // Tách bỏ "uploads/" để lấy tên file gốc đưa vào hàm xử lý
+                
                 $anh_cu_filename = str_replace("uploads/", "", $anh_cu_full);
 
-                // Gọi hàm tối ưu:
-                // - Nếu chọn ảnh mới: Upload ảnh mới, xóa ảnh cũ, trả về tên mới.
-                // - Nếu KHÔNG chọn ảnh mới: Trả về lại tên ảnh cũ ($anh_cu_filename).
+                
                 $ten_anh_moi = upload_and_optimize_image($_FILES['anh_dai_dien'], "uploads/", $anh_cu_filename);
 
                 if ($ten_anh_moi) {
                     $anh_dai_dien = "uploads/" . $ten_anh_moi;
                 } else {
-                    $anh_dai_dien = ""; // Trường hợp xấu nhất
+                    $anh_dai_dien = ""; 
                 }
 
                 // 3. Cập nhật thông tin chính vào Database
                 update_tour($id, $ten_tour, $dia_diem, $thoi_gian, $gia_nguoi_lon, $gia_tre_em, $danh_muc, $anh_dai_dien, $danh_gia, $so_luot_danh_gia, $so_nguoi_toi_da, $mo_ta_chi_tiet, $diem_khoi_hanh, $diem_ket_thuc, $do_tuoi_toi_thieu, $chinh_sach_huy);
                 
                 // 4. Cập nhật các thông tin chi tiết (Xóa cũ -> Thêm mới)
-                clear_tour_details($id); // Xóa highlights, services, itinerary cũ
+                clear_tour_details($id); 
                 
                 // A. Điểm nổi bật
                 if(isset($_POST['diem_noi_bat'])){
@@ -384,7 +386,7 @@ if (strpos($act, 'admin-') === false) {
                     $count = count($files['name']);
                     for($i=0; $i<$count; $i++){
                         if($files['name'][$i] != ""){
-                            // Tạo mảng file giả lập để gửi vào hàm
+                           
                             $file_item = [
                                 'name' => $files['name'][$i],
                                 'type' => $files['type'][$i],
@@ -393,7 +395,6 @@ if (strpos($act, 'admin-') === false) {
                                 'size' => $files['size'][$i]
                             ];
                             
-                            // Gọi hàm tối ưu cho từng ảnh trong gallery
                             $ten_anh_gallery = upload_and_optimize_image($file_item, "uploads/", null);
                             
                             if($ten_anh_gallery){
@@ -407,7 +408,7 @@ if (strpos($act, 'admin-') === false) {
                 exit();
 
             } else {
-                // --- Phần hiển thị form sửa (GET) ---
+               
                 if((isset($_GET['id']))&&($_GET['id']>0)){
                     $id = $_GET['id'];
                     $getone = getonetour($id);
@@ -423,11 +424,31 @@ if (strpos($act, 'admin-') === false) {
             }
             $adminFile = "view/admin/admin-edit_tour.php";
             break;
+        
+        case 'admin-update-status': 
+            if(isset($_GET['id']) && isset($_GET['status'])){
+                $id = $_GET['id'];
+                $status_str = $_GET['status'];
+                
+                
+                $status_code = 0; 
+                if($status_str == 'confirmed') $status_code = 1;
+                if($status_str == 'cancelled') $status_code = 2; 
+
+                update_order_status($id, $status_code); 
+            }
+            
+            header("Location: index.php?act=admin-bookings");
+            exit();
+            break;
+
+
         case 'admin-tickets':
             $adminFile="view/admin/admin-tickets.php";
             break;
         case 'admin-bookings':
-           $adminFile="view/admin/admin-bookings.php";
+            $list_bookings = get_all_bookings_admin();
+            $adminFile="view/admin/admin-bookings.php";
             break;
         case 'admin-users':
              $adminFile="view/admin/admin-users.php";

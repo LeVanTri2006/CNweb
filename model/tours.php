@@ -162,4 +162,24 @@
         $conn->exec($sql);
     }
 
+    
+    //trang_thai_don_hang
+    function update_order_status($id, $status){
+        $conn = connectdb();
+        $sql = "UPDATE bang_dat_tour SET trang_thai = '$status' WHERE id = '$id'";
+        $conn->exec($sql);
+    }
+
+    // Lấy toàn bộ danh sách booking (kèm tên tour)
+    function get_all_bookings_admin(){
+        $conn = connectdb();
+        $sql = "SELECT b.*, t.ten_tour 
+                FROM bang_dat_tour b 
+                LEFT JOIN bang_tour_du_lich t ON b.id_tour = t.id 
+                ORDER BY b.id DESC"; 
+        $stmt = $conn->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
 ?>

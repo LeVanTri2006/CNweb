@@ -52,7 +52,7 @@
 
                     // Chuyển hướng sau 2 giây
                     setTimeout(() => {
-                        window.location.href = "index.php?act=home";
+                        window.location.href = "index.php?act=my-orders";
                     }, 2000);
 
                 } else if (data.status === "pending") {
@@ -65,9 +65,9 @@
             });
     }
 
-    // Gọi hàm ngay lập tức
+
     checkPaymentStatus();
-    // Thiết lập lặp lại (Polling)
+
     const polling = setInterval(checkPaymentStatus, checkInterval);
     </script>
 </body>

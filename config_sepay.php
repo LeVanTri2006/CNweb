@@ -1,18 +1,18 @@
 <?php
-// CNweb/config_sepay.php
-require_once 'vendor/autoload.php'; // Load thư viện SePay vừa cài
+
+require_once 'vendor/autoload.php'; 
 
 use SePay\SePayClient;
 
-// Thay thế bằng thông tin thật của bạn lấy tại my.sepay.vn
-define('SEPAY_API_KEY', 'SP-TEST-LV337396'); // API Key
-define('SEPAY_SECRET_KEY', 'spsk_test_EcCLPEj7myMNQyHbDMsW3ATahVwHaxhY'); // Secret Key
+
+define('SEPAY_API_KEY', 'SP-TEST-LV337396'); 
+define('SEPAY_SECRET_KEY', 'spsk_test_EcCLPEj7myMNQyHbDMsW3ATahVwHaxhY'); 
 
 function getSePayClient() {
     return new SePayClient(
         SEPAY_API_KEY,
         SEPAY_SECRET_KEY,
-        'sandbox' // Đổi thành 'live' khi chạy thật
+        'test'
     );
 }
 ?>

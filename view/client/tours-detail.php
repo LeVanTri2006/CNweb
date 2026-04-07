@@ -439,15 +439,14 @@
                         </div>
 
                         <div class="space-y-4">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1.5">Ngày khởi hành</label>
-                                <div class="relative">
-                                    <i data-lucide="calendar"
-                                        class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
-                                    <input id="booking-date" type="text" onfocus="(this.type='date')"
-                                        placeholder="Ngày khởi hành"
-                                        class="search-input w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none" />
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i data-lucide="calendar" class="w-4 h-4 text-gray-400"></i>
                                 </div>
+
+                                <input id="booking-date" type="text" onfocus="(this.type='date')"
+                                    placeholder="Ngày khởi hành"
+                                    class="search-input w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none" />
                             </div>
 
                             <div>
@@ -645,9 +644,7 @@
     <script>
     lucide.createIcons();
 
-    // ==========================================
-    // 1. LOGIC GALLERY (Dữ liệu từ PHP)
-    // ==========================================
+
     const galleryImages = [
         "<?= $tour_detail['anh_dai_dien'] ?>", // Ảnh đại diện là ảnh đầu tiên
         <?php 
@@ -706,9 +703,9 @@
             );
     }
 
-    // ==========================================
-    // 2. LOGIC TÍNH GIÁ (Dữ liệu từ PHP)
-    // ==========================================
+
+    //  TÍNH GIÁ (Dữ liệu từ PHP)
+
     const PRICE_ADULT = <?= isset($tour_detail['gia_nguoi_lon']) ? $tour_detail['gia_nguoi_lon'] : 0 ?>;
     const PRICE_CHILD = <?= isset($tour_detail['gia_tre_em']) ? $tour_detail['gia_tre_em'] : 0 ?>;
 
@@ -732,7 +729,7 @@
         const totalC = children * PRICE_CHILD;
         const grandTotal = totalA + totalC;
 
-        // Update UI Sidebar
+
         document.getElementById("adults-summary").innerText = `Người lớn (${adults})`;
         document.getElementById("adults-price").innerText = totalA.toLocaleString("vi-VN") + "đ";
 
@@ -748,20 +745,19 @@
         document.getElementById("total-price").innerText = grandTotal.toLocaleString("vi-VN") + "đ";
     }
 
-    // ==========================================
-    // 3. LOGIC MODAL & BOOKING (ĐÃ CẬP NHẬT)
-    // ==========================================
+
+    // MODAL & BOOKING (ĐÃ CẬP NHẬT)
+
     const isLoggedIn = <?= (isset($_SESSION['id']) && $_SESSION['id'] > 0) ? 'true' : 'false' ?>;
 
     function openBookingModal() {
         if (!isLoggedIn) {
             const confirmLogin = confirm("Bạn cần đăng nhập để đặt tour. Bạn có muốn đăng nhập ngay không?");
             if (confirmLogin) {
-                // Lấy đường dẫn hiện tại của tour để sau khi login thì quay lại đúng chỗ này
+
                 const currentUrl = encodeURIComponent(window.location.href);
 
-                // Chuyển hướng sang trang đăng nhập kèm theo link quay về
-                // Giả sử file đăng nhập của bạn là admin/login.php
+
                 window.location.href = `admin/login.php?redirect=${currentUrl}`;
             }
             return;
@@ -769,18 +765,18 @@
         const dateInput = document.getElementById("booking-date");
         const dateValue = dateInput.value;
 
-        // 1. Validate ngày
+
         if (!dateValue) {
             alert("Vui lòng chọn ngày khởi hành trước!");
             dateInput.focus();
             return;
         }
 
-        // 2. Lấy dữ liệu từ Sidebar
+
         const adults = parseInt(document.getElementById("adults-count").value);
         const children = parseInt(document.getElementById("children-count").value);
 
-        // Tính toán lại tổng tiền (Số thực để gửi vào DB)
+
         const totalRaw = (adults * PRICE_ADULT) + (children * PRICE_CHILD);
 
         // Format tiền để hiển thị (Text)
@@ -796,7 +792,7 @@
         document.getElementById("hidden_ngay_khoi_hanh").value = dateValue;
         document.getElementById("hidden_so_nguoi_lon").value = adults;
         document.getElementById("hidden_so_tre_em").value = children;
-        document.getElementById("hidden_tong_tien").value = totalRaw; // Gửi số nguyên (VD: 5000000)
+        document.getElementById("hidden_tong_tien").value = totalRaw;
 
         // Hiển thị modal
         document.getElementById("booking-modal").classList.add("active");
@@ -806,14 +802,36 @@
         document.getElementById("booking-modal").classList.remove("active");
     }
 
-    // Lưu ý: Đã xóa hàm submitBooking() cũ vì bây giờ Form sẽ submit trực tiếp theo kiểu truyền thống (Reload trang).
 
-    // ==========================================
-    // 4. KHỞI TẠO
-    // ==========================================
-    // Chạy các hàm khởi tạo khi trang load xong
     renderThumbs();
     calculateTotal();
+
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+
+
+        const minDate = `${yyyy}-${mm}-${dd}`;
+
+
+        const dateInput = document.getElementById('booking-date');
+        if (dateInput) {
+            dateInput.setAttribute('min', minDate);
+
+
+            dateInput.addEventListener('change', function() {
+                if (this.value && this.value < minDate) {
+                    alert("Ngày khởi hành không thể chọn trong quá khứ!");
+                    this.value = minDate;
+                }
+            });
+        }
+    });
     </script>
 </body>
 
