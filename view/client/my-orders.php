@@ -8,10 +8,80 @@
             ngay</a>
     </div>
     <?php else: ?>
-    <div class="overflow-x-auto bg-white shadow-lg rounded-lg">
+    <!-- Giao diện Mobile (Dạng Card) -->
+    <div class="block md:hidden space-y-4">
+        <?php foreach ($my_orders as $order): ?>
+        <div class="bg-white rounded-lg shadow-sm p-4 border border-gray-200">
+            <div class="flex justify-between items-center border-b pb-3 mb-3">
+                <span class="font-semibold text-gray-500">Mã đơn:</span>
+                <span class="text-blue-600 font-bold">#<?php echo $order['id']; ?></span>
+            </div>
+
+            <div class="flex flex-col gap-2 border-b pb-3 mb-3">
+                <span class="font-semibold text-gray-500">Tour:</span>
+                <div class="flex items-center gap-3 mt-1">
+                    <img src="<?php echo $order['image']; ?>" class="w-12 h-12 object-cover rounded shadow-sm"
+                        onerror="this.src='https://placehold.co/50x50?text=No+Img'">
+                    <span
+                        class="font-medium text-gray-800 leading-tight"><?php echo htmlspecialchars($order['tour_name']); ?></span>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center border-b pb-3 mb-3">
+                <span class="font-semibold text-gray-500">Ngày khởi hành:</span>
+                <span class="font-medium"><?php echo date('d/m/Y', strtotime($order['ngay_khoi_hanh'])); ?></span>
+            </div>
+
+            <div class="flex justify-between items-center border-b pb-3 mb-3">
+                <span class="font-semibold text-gray-500">Tổng tiền:</span>
+                <span class="font-bold text-red-600"><?php echo number_format($order['tong_tien'], 0, ',', '.'); ?>
+                    đ</span>
+            </div>
+
+            <div class="flex justify-between items-center pt-1">
+                <span class="font-semibold text-gray-500">Trạng thái:</span>
+                <div>
+                    <?php 
+                      
+                        $tt_thanh_toan = isset($order['trang_thai_thanh_toan']) ? $order['trang_thai_thanh_toan'] : 0;
+                        
+                        $tt_don_hang = isset($order['trang_thai']) ? $order['trang_thai'] : 0;
+                    ?>
+
+                    <?php if ($tt_don_hang == 2): ?>
+                    <span
+                        class="bg-gray-200 text-gray-600 py-1 px-3 rounded-full text-xs font-bold whitespace-nowrap">Đã
+                        hủy</span>
+
+                    <?php elseif ($tt_don_hang == 1): ?>
+                    <span
+                        class="bg-green-100 text-green-800 py-1 px-3 rounded-full text-xs font-bold whitespace-nowrap">Đã
+                        xác nhận</span>
+
+                    <?php elseif ($tt_thanh_toan == 1): ?>
+                    <span
+                        class="bg-yellow-100 text-yellow-800 py-1 px-3 rounded-full text-xs font-bold whitespace-nowrap">Chờ
+                        xác nhận</span>
+
+                    <?php else: ?>
+                    <a href="index.php?act=sepay_checkout&id=<?php echo $order['id']; ?>"
+                        class="inline-block transition transform hover:scale-105" title="Click để thanh toán ngay">
+                        <span
+                            class="bg-red-100 text-red-800 py-1 px-3 rounded-full text-xs font-bold whitespace-nowrap hover:bg-red-200 cursor-pointer shadow-sm">Chờ
+                            thanh toán</span>
+                    </a>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+        <?php endforeach; ?>
+    </div>
+
+
+    <div class="hidden md:block overflow-x-auto bg-white shadow-lg rounded-lg">
         <table class="w-full table-auto">
-            <thead class="bg-blue-600 text-white">
-                <tr>
+            <thead>
+                <tr style="background-color: #2563eb; color: white;">
                     <th class="px-4 py-3 text-left">Mã đơn</th>
                     <th class="px-4 py-3 text-left">Tour</th>
                     <th class="px-4 py-3 text-center">Ngày khởi hành</th>

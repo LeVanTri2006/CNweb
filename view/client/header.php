@@ -1,3 +1,9 @@
+<?php
+// Khai báo mặc định để tránh báo lỗi IDE/editor (Undefined variable)
+if (!isset($act)) {
+    $act = 'home';
+}
+?>
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -114,9 +120,9 @@
                     Tour du lịch
                 </a>
 
-                <a href="index.php?act=tickets" class="<?php echo ($act == 'tickets') ? $act_style : $def_style; ?>">
+                <!-- <a href="index.php?act=tickets" class="<?php echo ($act == 'tickets') ? $act_style : $def_style; ?>">
                     Vé vui chơi
-                </a>
+                </a> -->
 
                 <a href="index.php?act=flights" class="<?php echo ($act == 'flights') ? $act_style : $def_style; ?>">
                     Vé máy bay

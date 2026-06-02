@@ -1,3 +1,20 @@
+<?php
+if (!isset($booking)) {
+    $booking = ['id' => 0, 'tong_tien' => 0];
+}
+if (!isset($qr_url)) {
+    $qr_url = '';
+}
+if (!isset($ngan_hang)) {
+    $ngan_hang = '';
+}
+if (!isset($so_tai_khoan)) {
+    $so_tai_khoan = '';
+}
+if (!isset($noi_dung_ck)) {
+    $noi_dung_ck = '';
+}
+?>
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -48,7 +65,7 @@
     const checkInterval = 2000; // 2 giây kiểm tra 1 lần
 
     const intervalId = setInterval(() => {
-        // Lưu ý: Đường dẫn api/check_payment.php phải đúng với vị trí file index.php
+
         fetch('api/check_payment.php?id=' + bookingId)
             .then(res => res.json())
             .then(data => {
@@ -81,9 +98,9 @@
                     if (data.status === 'success' || data.status === 'paid') {
                         alert("Thanh toán thành công! Đang chuyển hướng...");
 
-                        // --- DÒNG QUAN TRỌNG ĐỂ CHUYỂN TRANG ---
+
                         window.location.href = 'my-orders.php';
-                        // ---------------------------------------
+
                     }
                 })
                 .catch(error => console.error('Lỗi:', error));

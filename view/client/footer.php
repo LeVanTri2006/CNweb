@@ -73,7 +73,7 @@
 </footer>
 
 <div class="fixed right-6 bottom-6 z-40 flex flex-col gap-6">
-    <a href="tel:1900XXXX" class="group relative w-20 h-20 flex items-center justify-center">
+    <a href="tel:0775109883" class="group relative w-20 h-20 flex items-center justify-center">
         <div class="absolute inset-0 w-20 h-20 rounded-full border-2 border-dashed border-[#0f4c81] rotating-border">
         </div>
         <div
@@ -82,7 +82,7 @@
                 class="w-full h-full object-contain" />
         </div>
     </a>
-    <a href="https://zalo.me/" class="group relative w-20 h-20 flex items-center justify-center">
+    <a href="http://zaloapp.com/qr/p/14jimwss1179r" class="group relative w-20 h-20 flex items-center justify-center">
         <div class="absolute inset-0 w-20 h-20 rounded-full border-2 border-dashed border-[#0f4c81] rotating-border">
         </div>
         <div

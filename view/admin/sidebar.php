@@ -1,3 +1,4 @@
+<?php if(!defined('IS_ADMIN_ACCESS')) die('Bạn không có quyền truy cập file này!'); ?>
 <?php
     
     $act = isset($_GET['act']) ? $_GET['act'] : 'admin-dashboard';
@@ -87,10 +88,10 @@
                 <i data-lucide="map-pin" class="w-5 h-5"></i> Quản lý Tours
             </a>
 
-            <a href="index.php?act=admin-tickets"
+            <!-- <a href="index.php?act=admin-tickets"
                 class="flex items-center gap-3 px-4 py-3 rounded-lg <?php echo ($act == 'admin-tickets') ? $style_active : $style_default; ?>">
                 <i data-lucide="ticket" class="w-5 h-5"></i> Quản lý Vé
-            </a>
+            </a> -->
 
             <a href="index.php?act=admin-bookings"
                 class="flex items-center gap-3 px-4 py-3 rounded-lg <?php echo ($act == 'admin-bookings') ? $style_active : $style_default; ?>">

@@ -7,7 +7,7 @@
     }
     
     // Hàm thêm dịch vụ (bao gồm/không bao gồm)
-    function insert_service($id_tour, $noi_dung, $loai){ // $loai = 'bao_gom' hoặc 'khong_bao_gom'
+    function insert_service($id_tour, $noi_dung, $loai){ 
         $conn = connectdb();
         $sql = "INSERT INTO bang_dich_vu_tour (id_tour, noi_dung, loai_dich_vu) VALUES ('$id_tour', '$noi_dung', '$loai')";
         $conn->exec($sql);
@@ -39,17 +39,47 @@
     return $conn->lastInsertId();
     }
 
-    // Hàm lấy danh sách tất cả tour
-    function getall_tours(){
+    // Hàm lấy danh sách tất cả tour 
+    function getall_tours($diem_den = "", $danh_muc = "", $muc_gia = 0, $sap_xep = ""){
         $conn = connectdb();
-        $sql = "SELECT * FROM bang_tour_du_lich ORDER BY id DESC"; // Lấy tour mới nhất lên đầu
+        $sql = "SELECT * FROM bang_tour_du_lich WHERE 1=1";
+        
+        if($diem_den != ""){
+            $sql .= " AND (dia_diem LIKE :diem_den OR ten_tour LIKE :diem_den)";
+        }
+        if($danh_muc != ""){
+            $sql .= " AND danh_muc = :danh_muc";
+        }
+        if($muc_gia > 0){
+            $sql .= " AND gia_nguoi_lon <= :muc_gia";
+        }
+        
+        if($sap_xep == "gia_thap"){
+            $sql .= " ORDER BY gia_nguoi_lon ASC";
+        } else if($sap_xep == "pho_bien"){
+            $sql .= " ORDER BY so_luot_danh_gia DESC";
+        } else {
+            $sql .= " ORDER BY id DESC";
+        }
+
         $stmt = $conn->prepare($sql);
+        
+        if($diem_den != ""){
+            $stmt->bindValue(':diem_den', '%' . $diem_den . '%');
+        }
+        if($danh_muc != ""){
+            $stmt->bindValue(':danh_muc', $danh_muc);
+        }
+        if($muc_gia > 0){
+            $stmt->bindValue(':muc_gia', $muc_gia, PDO::PARAM_INT);
+        }
+        
         $stmt->execute();
         $stmt->setFetchMode(PDO::FETCH_ASSOC);
         return $stmt->fetchAll();
     }
 
-    // Hàm xóa tour (cho nút thùng rác)
+   
     function delete_tour($id){
         $conn = connectdb();
         $sql = "DELETE FROM bang_tour_du_lich WHERE id=$id";
@@ -69,7 +99,7 @@
     // Hàm cập nhật tour
     function update_tour($id, $ten_tour, $dia_diem, $thoi_gian, $gia_nguoi_lon, $gia_tre_em, $danh_muc, $anh_dai_dien, $danh_gia, $so_luot_danh_gia, $so_nguoi_toi_da, $mo_ta_chi_tiet, $diem_khoi_hanh, $diem_ket_thuc, $do_tuoi_toi_thieu, $chinh_sach_huy){
         $conn = connectdb();
-        // Nếu có ảnh mới thì cập nhật cả ảnh, không thì giữ nguyên
+        
         if($anh_dai_dien != ""){
             $sql = "UPDATE bang_tour_du_lich SET 
                     ten_tour='$ten_tour', dia_diem='$dia_diem', thoi_gian='$thoi_gian', 
@@ -177,6 +207,15 @@
                 FROM bang_dat_tour b 
                 LEFT JOIN bang_tour_du_lich t ON b.id_tour = t.id 
                 ORDER BY b.id DESC"; 
+        $stmt = $conn->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // Lấy danh sách các tour hot nhất (dành cho trang chủ)
+    function get_hot_tours($limit = 4) {
+        $conn = connectdb();
+        $sql = "SELECT * FROM bang_tour_du_lich ORDER BY so_luot_danh_gia DESC, danh_gia DESC LIMIT " . (int)$limit;
         $stmt = $conn->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);

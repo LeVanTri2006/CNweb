@@ -1,3 +1,4 @@
+<?php if(!defined('IS_ADMIN_ACCESS')) die('Bạn không có quyền truy cập file này!'); ?>
 <header class="bg-white shadow-sm sticky top-0 z-40 px-6 py-4 flex justify-between items-center">
     <h2 class="text-xl font-semibold text-gray-800">Dashboard</h2>
     <div class="flex items-center gap-4">

@@ -10,10 +10,10 @@
  <div class="max-w-5xl mx-auto px-4 py-12">
      <div class="bg-white rounded-xl shadow-xl p-8">
          <div class="flex gap-6 mb-6">
-             <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="tripType" checked
+             <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="tripType" id="tripRoundtrip" checked
                      class="accent-primary text-primary focus:ring-primary" />
                  <span class="text-gray-700">Khứ hồi</span></label><label
-                 class="flex items-center gap-2 cursor-pointer"><input type="radio" name="tripType"
+                 class="flex items-center gap-2 cursor-pointer"><input type="radio" name="tripType" id="tripOneway"
                      class="accent-primary text-primary focus:ring-primary" />
                  <span class="text-gray-700">Một chiều</span></label>
          </div>
@@ -38,7 +38,7 @@
              </div>
          </div>
          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-             <div>
+             <div id="departureDateWrapper">
                  <label class="block text-sm text-gray-700 mb-2">Ngày đi</label>
                  <div class="relative">
                      <i data-lucide="calendar"
@@ -46,7 +46,7 @@
                          class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0f4c81]" />
                  </div>
              </div>
-             <div>
+             <div id="returnDateWrapper">
                  <label class="block text-sm text-gray-700 mb-2">Ngày về</label>
                  <div class="relative">
                      <i data-lucide="calendar"
@@ -134,3 +134,29 @@
          </ul>
      </div>
  </div>
+
+ <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const roundtripRadio = document.getElementById('tripRoundtrip');
+        const onewayRadio = document.getElementById('tripOneway');
+        const returnDateWrapper = document.getElementById('returnDateWrapper');
+        const departureDateWrapper = document.getElementById('departureDateWrapper');
+
+        function toggleReturnDate() {
+            if (onewayRadio.checked) {
+                returnDateWrapper.style.display = 'none';
+                if(departureDateWrapper) departureDateWrapper.classList.add('md:col-span-2');
+            } else {
+                returnDateWrapper.style.display = 'block';
+                if(departureDateWrapper) departureDateWrapper.classList.remove('md:col-span-2');
+            }
+        }
+
+        if (roundtripRadio && onewayRadio && returnDateWrapper) {
+            roundtripRadio.addEventListener('change', toggleReturnDate);
+            onewayRadio.addEventListener('change', toggleReturnDate);
+            // Kích hoạt ngay lần đầu load trang
+            toggleReturnDate();
+        }
+    });
+ </script>

@@ -2,13 +2,22 @@
     <div class="max-w-7xl mx-auto px-4 text-center">
         <h1 class="text-3xl font-bold mb-4">Tìm kiếm Tour du lịch cho bạn</h1>
         <p class="text-gray-200">
-            Khám phá những điểm đến tuyệt vời với các gói tour đa dạng
+            <?php
+                $so_ket_qua = isset($getall) ? count($getall) : 0;
+                if(isset($diem_den) && $diem_den != ""){
+                    echo 'Kết quả tìm kiếm cho "<strong>' . htmlspecialchars($diem_den) . '</strong>": ' . $so_ket_qua . ' tour';
+                } else {
+                    echo 'Khám phá những điểm đến tuyệt vời với các gói tour đa dạng';
+                }
+            ?>
         </p>
     </div>
 </div>
 
 <div class="max-w-7xl mx-auto px-4 py-8">
-    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+    <form class="grid grid-cols-1 lg:grid-cols-4 gap-8" id="filterForm" method="GET" action="index.php">
+        <input type="hidden" name="act" value="tours">
+        <input type="hidden" name="diem_den" value="<?php echo isset($diem_den) ? htmlspecialchars($diem_den) : ''; ?>">
         <aside class="lg:col-span-1">
             <div class="bg-white rounded-xl shadow-md p-6 sticky top-24">
                 <h3 class="text-gray-900 mb-4 pb-3 border-b border-gray-200 font-bold">
@@ -17,36 +26,29 @@
                 <div class="mb-6">
                     <h4 class="text-gray-900 mb-3 font-medium">Danh mục Tour:</h4>
                     <div class="space-y-2">
-                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
-                                class="rounded text-primary" />
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="danh_muc" value="Khám Phá" <?php echo (isset($danh_muc) && $danh_muc=='Khám Phá') ? 'checked' : ''; ?>
+                                class="accent-primary text-primary focus:ring-primary" />
                             <span class="text-sm">Khám Phá</span></label><label
-                            class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
-                                class="rounded text-primary" />
+                            class="flex items-center gap-2 cursor-pointer"><input type="radio" name="danh_muc" value="Nghỉ Dưỡng" <?php echo (isset($danh_muc) && $danh_muc=='Nghỉ Dưỡng') ? 'checked' : ''; ?>
+                                class="accent-primary text-primary focus:ring-primary" />
                             <span class="text-sm">Nghỉ Dưỡng</span></label><label
-                            class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
-                                class="rounded text-primary" />
+                            class="flex items-center gap-2 cursor-pointer"><input type="radio" name="danh_muc" value="Văn Hoá" <?php echo (isset($danh_muc) && $danh_muc=='Văn Hoá') ? 'checked' : ''; ?>
+                                class="accent-primary text-primary focus:ring-primary" />
                             <span class="text-sm">Văn Hoá</span></label>
                     </div>
                 </div>
                 <div class="mb-6">
-                    <h4 class="text-gray-900 mb-3 font-medium">Ngày khởi hành</h4>
-                    <input type="date" class="w-full px-3 py-2 border rounded-lg text-sm" />
-                </div>
-                <div class="mb-6">
-                    <h4 class="text-gray-900 mb-3 font-medium">Mức giá</h4>
-                    <input type="range" min="0" max="50000000" class="w-full accent-primary" />
-                    <div class="flex justify-between text-sm text-gray-600 mt-2">
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="text-gray-900 font-medium">Mức giá</h4>
+                        <span class="text-accent font-bold text-sm" id="priceDisplay"><?php echo isset($muc_gia) && $muc_gia > 0 ? number_format($muc_gia,0,',','.').' đ' : '50.000.000 đ'; ?></span>
+                    </div>
+                    <input type="range" id="priceRange" name="muc_gia" min="0" max="50000000" step="500000" value="<?php echo isset($muc_gia) && $muc_gia > 0 ? $muc_gia : 50000000; ?>" class="w-full accent-primary" />
+                    <div class="flex justify-between text-xs text-gray-400 mt-2">
                         <span>0 đ</span><span>50.000.000 đ</span>
                     </div>
                 </div>
-                <div class="mb-6">
-                    <h4 class="text-gray-900 mb-3 font-medium">Loại tour</h4>
-                    <div class="space-y-2">
-                        <label class="flex items-center gap-2"><input type="checkbox" /> Nghỉ dưỡng</label><label
-                            class="flex items-center gap-2"><input type="checkbox" /> Khám phá</label>
-                    </div>
-                </div>
-                <button class="w-full py-2 bg-accent text-white rounded-lg hover:bg-[#e68a2e] transition-colors">
+               
+                <button type="submit" class="w-full py-2 bg-accent text-white rounded-lg hover:bg-[#e68a2e] transition-colors">
                     Áp dụng bộ lọc
                 </button>
             </div>
@@ -54,10 +56,11 @@
 
         <div class="lg:col-span-3">
             <div class="mb-6 flex items-center justify-between">
-                <p class="text-gray-600">Hiển thị 9 trong số 9 tour</p>
-                <select class="px-4 py-2 border border-gray-300 rounded-lg text-sm outline-none">
-                    <option>Phổ biến nhất</option>
-                    <option>Giá thấp đến cao</option>
+                <p class="text-gray-600">Hiển thị <?php echo $so_ket_qua; ?> tour<?php if(isset($diem_den) && $diem_den != "") echo ' cho từ khóa "'.htmlspecialchars($diem_den).'"'; ?></p>
+                <select name="sap_xep" onchange="document.getElementById('filterForm').submit();" class="px-4 py-2 border border-gray-300 rounded-lg text-sm outline-none">
+                    <option value="">Lắp đặt mặc định</option>
+                    <option value="pho_bien" <?php echo (isset($sap_xep) && $sap_xep=='pho_bien') ? 'selected' : ''; ?>>Phổ biến nhất</option>
+                    <option value="gia_thap" <?php echo (isset($sap_xep) && $sap_xep=='gia_thap') ? 'selected' : ''; ?>>Giá thấp đến cao</option>
                 </select>
             </div>
 
@@ -122,5 +125,19 @@
                 </button>
             </div>
         </div>
-    </div>
+    </form>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const priceRange = document.getElementById('priceRange');
+        const priceDisplay = document.getElementById('priceDisplay');
+        
+        if(priceRange && priceDisplay) {
+            priceRange.addEventListener('input', function() {
+                let val = parseInt(this.value);
+                priceDisplay.textContent = val.toLocaleString('vi-VN') + ' đ';
+            });
+        }
+    });
+</script>

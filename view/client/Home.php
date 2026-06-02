@@ -57,11 +57,14 @@
                 <div id="form-tours" class="tab-content grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div class="relative">
                         <i data-lucide="map-pin" class="input-icon"></i>
-                        <input type="text" placeholder="Điểm đến" class="search-input" />
+                        <input type="text" id="search-tour-destination" placeholder="Điểm đến" class="search-input" />
                     </div>
                     <div class="relative">
                         <i data-lucide="calendar" class="input-icon"></i>
-                        <input type="text" onfocus="(this.type='date')" placeholder="Ngày khởi hành"
+                        <input type="text" 
+                            onfocus="this.type='date'; this.min='<?php echo date('Y-m-d', strtotime('+4 days')); ?>';"
+                            onblur="if(!this.value) this.type='text';"
+                            placeholder="Ngày khởi hành"
                             class="search-input" />
                     </div>
                     <div class="relative">
@@ -98,7 +101,7 @@
             </div>
 
             <div class="mt-8 w-full">
-                <button
+                <button id="main-search-btn"
                     class="w-full py-4 bg-[#0f4c81] text-white rounded-xl hover:bg-[#0d3f6b] flex items-center justify-center gap-2 font-bold text-lg shadow-lg hover:shadow-xl transition-all">
                     <i data-lucide="search" class="w-6 h-6"></i> Tìm kiếm ngay
                 </button>
@@ -112,100 +115,49 @@
         Tour du lịch hot nhất
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div
-            class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all group border border-gray-100">
-            <div class="relative h-48 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1720777366540-ca547cbddfa1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
-                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-            </div>
-            <div class="p-4">
-                <h3 class="font-bold mb-2 text-gray-900">Tour Đà Nẵng - Hội An</h3>
-                <p class="text-sm text-gray-600 mb-2">
-                    <i data-lucide="calendar" class="w-4 h-4 inline"></i> 3N2Đ
-                </p>
-                <div class="flex justify-between items-center">
-                    <span class="text-accent font-bold">4.999.000 VNĐ</span><span
-                        class="text-sm flex items-center gap-1"><i data-lucide="star"
-                            class="w-3 h-3 fill-yellow-400 text-yellow-400"></i>
-                        4.8</span>
-                </div>
-                <button
-                    class="w-full mt-4 px-4 py-2 bg-primary text-white rounded-lg hover:bg-[#0d3f6b] transition-colors">
-                    Xem chi tiết
-                </button>
-            </div>
-        </div>
-        <div
-            class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all group border border-gray-100">
-            <div class="relative h-48 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1698809807960-758cf416e96e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
-                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-            </div>
-            <div class="p-4">
-                <h3 class="font-bold mb-2 text-gray-900">
-                    Tour Phú Quốc Nghỉ Dưỡng
-                </h3>
-                <p class="text-sm text-gray-600 mb-2">
-                    <i data-lucide="calendar" class="w-4 h-4 inline"></i> 4N3Đ
-                </p>
-                <div class="flex justify-between items-center">
-                    <span class="text-accent font-bold">6.999.000 VNĐ</span><span
-                        class="text-sm flex items-center gap-1"><i data-lucide="star"
-                            class="w-3 h-3 fill-yellow-400 text-yellow-400"></i>
-                        4.9</span>
-                </div>
-                <button
-                    class="w-full mt-4 px-4 py-2 bg-primary text-white rounded-lg hover:bg-[#0d3f6b] transition-colors">
-                    Xem chi tiết
-                </button>
-            </div>
-        </div>
-        <div
-            class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all group border border-gray-100">
-            <div class="relative h-48 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1682134900019-73bfd00d8289?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
-                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-            </div>
-            <div class="p-4">
-                <h3 class="font-bold mb-2 text-gray-900">Tour Hà Giang Mùa Hoa</h3>
-                <p class="text-sm text-gray-600 mb-2">
-                    <i data-lucide="calendar" class="w-4 h-4 inline"></i> 3N2Đ
-                </p>
-                <div class="flex justify-between items-center">
-                    <span class="text-accent font-bold">3.999.000 VNĐ</span><span
-                        class="text-sm flex items-center gap-1"><i data-lucide="star"
-                            class="w-3 h-3 fill-yellow-400 text-yellow-400"></i>
-                        4.7</span>
-                </div>
-                <button
-                    class="w-full mt-4 px-4 py-2 bg-primary text-white rounded-lg hover:bg-[#0d3f6b] transition-colors">
-                    Xem chi tiết
-                </button>
-            </div>
-        </div>
-        <div
-            class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all group border border-gray-100">
-            <div class="relative h-48 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1705803420366-58334fd4df1b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
-                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-            </div>
-            <div class="p-4">
-                <h3 class="font-bold mb-2 text-gray-900">Tour Nhật Bản Mùa Xuân</h3>
-                <p class="text-sm text-gray-600 mb-2">
-                    <i data-lucide="calendar" class="w-4 h-4 inline"></i> 5N4Đ
-                </p>
-                <div class="flex justify-between items-center">
-                    <span class="text-accent font-bold">25.999.000 VNĐ</span><span
-                        class="text-sm flex items-center gap-1"><i data-lucide="star"
-                            class="w-3 h-3 fill-yellow-400 text-yellow-400"></i>
-                        5.0</span>
-                </div>
-                <button
-                    class="w-full mt-4 px-4 py-2 bg-primary text-white rounded-lg hover:bg-[#0d3f6b] transition-colors">
-                    Xem chi tiết
-                </button>
-            </div>
-        </div>
+        <?php
+        if(isset($hot_tours) && count($hot_tours) > 0) {
+            foreach($hot_tours as $tour) {
+                $link = 'index.php?act=tours-detail&id='.$tour['id'];
+                echo '
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="relative h-48">
+                        <img src="'.$tour['anh_dai_dien'].'"
+                            class="w-full h-full object-cover" />
+                        <div class="absolute top-3 right-3 bg-accent text-white px-3 py-1 rounded-full text-sm">
+                            '.$tour['danh_muc'].'
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-gray-900 mb-2 line-clamp-2 font-bold">
+                            '.$tour['ten_tour'].'
+                        </h3>
+                        <div class="flex items-center gap-2 text-gray-600 text-sm mb-2">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i> '.$tour['dia_diem'].'
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-600 text-sm mb-3">
+                            <i data-lucide="clock" class="w-4 h-4"></i> '.$tour['thoi_gian'].'
+                        </div>
+                        <div class="flex items-center gap-1 mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i><span
+                                class="text-sm">'.$tour['danh_gia'].'  ('.$tour['so_luot_danh_gia'].' đánh giá) </span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3 border-t">
+                            <div>
+                                <p class="text-xs text-gray-500">Từ</p>
+                                <p class="text-accent font-bold">'.number_format($tour['gia_nguoi_lon'],0,',','.').'</p>
+                            </div>
+                            <a href="'.$link.'" class="px-4 py-2 bg-primary text-white rounded-lg text-sm hover:bg-[#0d3f6b]">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>';
+            }
+        } else {
+            echo '<p class="text-center w-full col-span-4">Chưa có tour nào để hiển thị.</p>';
+        }
+        ?>
     </div>
 </section>
 
@@ -447,3 +399,22 @@
         </div>
     </div>
 </section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchBtn = document.getElementById('main-search-btn');
+        const tourDestInput = document.getElementById('search-tour-destination');
+        const btnTours = document.getElementById('btn-tours');
+
+        if(searchBtn) {
+            searchBtn.addEventListener('click', function() {
+                if(btnTours && btnTours.classList.contains('active')) {
+                    let diemDen = tourDestInput ? tourDestInput.value.trim() : "";
+                    window.location.href = 'index.php?act=tours&diem_den=' + encodeURIComponent(diemDen);
+                } else {
+                    alert("Tính năng tìm kiếm trực tiếp hiện chỉ hỗ trợ cho tab Tour du lịch!");
+                }
+            });
+        }
+    });
+</script>

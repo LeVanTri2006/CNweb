@@ -1,3 +1,24 @@
+<?php
+// Khai báo mặc định để tránh báo lỗi IDE/editor (Undefined variable)
+if (!isset($tour_detail)) {
+    $tour_detail = [];
+}
+if (!isset($highlights)) {
+    $highlights = [];
+}
+if (!isset($itinerary)) {
+    $itinerary = [];
+}
+if (!isset($included)) {
+    $included = [];
+}
+if (!isset($excluded)) {
+    $excluded = [];
+}
+if (!isset($gallery)) {
+    $gallery = [];
+}
+?>
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -444,7 +465,9 @@
                                     <i data-lucide="calendar" class="w-4 h-4 text-gray-400"></i>
                                 </div>
 
-                                <input id="booking-date" type="text" onfocus="(this.type='date')"
+                                <input id="booking-date" type="text" 
+                                    onfocus="this.type='date'; this.min='<?php echo date('Y-m-d', strtotime('+4 days')); ?>';"
+                                    onblur="if(!this.value) this.type='text';"
                                     placeholder="Ngày khởi hành"
                                     class="search-input w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none" />
                             </div>

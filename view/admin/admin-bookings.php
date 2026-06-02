@@ -1,4 +1,5 @@
-<?php
+<?php 
+if(!defined('IS_ADMIN_ACCESS')) die('Bạn không có quyền truy cập file này!'); 
 
 $js_data = [];
 if(isset($list_bookings) && is_array($list_bookings)){

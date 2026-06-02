@@ -1,3 +1,8 @@
+<?php
+if (!isset($id_booking)) {
+    $id_booking = 0;
+}
+?>
 <!DOCTYPE html>
 <html lang="vi">
 

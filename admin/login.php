@@ -7,8 +7,10 @@
         $email=$_POST['email'];
         $pass=$_POST['pass'];
         $user=check_user($email,$pass);
-        //$_SESSION['role']=$role;
-        if((isset($user))&&(is_array($user))){
+        if($user === 'locked'){
+            // Tài khoản bị khoá bởi Admin
+            $txt_error = "⚠️ Tài khoản của bạn đã bị khoá. Vui lòng liên hệ quản trị viên!";
+        } elseif((isset($user))&&(is_array($user))){
             $_SESSION['role']=$user['role'];
             $_SESSION['name']=$user['name'];
             $_SESSION['id']=$user['id'];

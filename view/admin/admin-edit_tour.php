@@ -1,3 +1,14 @@
+<?php 
+if(!defined('IS_ADMIN_ACCESS')) die('Bạn không có quyền truy cập file này!'); 
+
+// Khai báo mặc định để tránh báo lỗi IDE/editor (Undefined variable)
+if (!isset($getone)) {
+    $getone = [];
+}
+if (!isset($id)) {
+    $id = '';
+}
+?>
 <form action="index.php?act=admin-edit_tour" method="POST" enctype="multipart/form-data" class="contents">
     <div class="modal-content bg-white w-full max-w-5xl rounded-xl shadow-2xl h-[90vh] flex flex-col">
         <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center bg-white rounded-t-xl">
@@ -62,21 +73,20 @@
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Đánh giá (0-5)</label>
                                 <input type="number" step="0.1" max="5" name="danh_gia"
-                                    value="<?= $getone['danh_gia'] ?>"
-                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 outline-none"
-                                    value="5.0" />
+                                    value="<?= isset($getone['danh_gia']) ? $getone['danh_gia'] : '5.0' ?>"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 outline-none" />
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Số đánh giá</label>
-                                <input type="number" name="so_luot_danh_gia" value="<?= $getone['so_luot_danh_gia'] ?>"
-                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 outline-none"
-                                    value="0" />
+                                <input type="number" name="so_luot_danh_gia" 
+                                    value="<?= isset($getone['so_luot_danh_gia']) ? $getone['so_luot_danh_gia'] : '0' ?>"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 outline-none" />
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Max người</label>
-                                <input type="number" name="so_nguoi_toi_da" value="<?= $getone['so_nguoi_toi_da'] ?>"
-                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 outline-none"
-                                    value="20" />
+                                <input type="number" name="so_nguoi_toi_da" 
+                                    value="<?= isset($getone['so_nguoi_toi_da']) ? $getone['so_nguoi_toi_da'] : '20' ?>"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 outline-none" />
                             </div>
                         </div>
 
@@ -290,9 +300,9 @@
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Độ tuổi tối thiểu</label>
-                            <input type="number" name="do_tuoi_toi_thieu" value=<?= $getone['do_tuoi_toi_thieu'] ?>
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 outline-none"
-                                value="0" />
+                            <input type="number" name="do_tuoi_toi_thieu" 
+                                value="<?= isset($getone['do_tuoi_toi_thieu']) ? $getone['do_tuoi_toi_thieu'] : '0' ?>"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 outline-none" />
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-sm font-medium text-gray-700 mb-1">Chính sách hủy tour</label>

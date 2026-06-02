@@ -66,31 +66,38 @@
                 <h2 class="text-primary mb-6 text-xl font-bold">
                     Gửi yêu cầu hỗ trợ
                 </h2>
-                <form class="space-y-6">
+                <form action="index.php?act=contact" method="post" class="space-y-6">
                     <div>
                         <label class="block text-gray-700 mb-2">Họ và tên <span
-                                class="text-red-500">*</span></label><input type="text" placeholder="Nguyễn Văn A"
+                                class="text-red-500">*</span>
+                        </label>
+                        <input type="text" placeholder="Nguyễn Văn A" name="ho_ten"
                             class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0f4c81]"
                             required />
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-gray-700 mb-2">Email <span
-                                    class="text-red-500">*</span></label><input type="email"
-                                placeholder="email@example.com"
+                                    class="text-red-500">*</span>
+                            </label>
+                            <input type="email" placeholder="email@example.com" name="email"
                                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0f4c81]"
                                 required />
                         </div>
                         <div>
                             <label class="block text-gray-700 mb-2">Số điện thoại <span
-                                    class="text-red-500">*</span></label><input type="tel" placeholder="0901234567"
+                                    class="text-red-500">*</span>
+                            </label>
+                            <input type="tel" placeholder="0901234567" name="so_dt"
                                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0f4c81]"
                                 required />
                         </div>
                     </div>
                     <div>
                         <label class="block text-gray-700 mb-2">Chủ đề <span
-                                class="text-red-500">*</span></label><select
+                                class="text-red-500">*</span>
+                        </label>
+                        <select name="chu_de"
                             class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0f4c81] bg-white"
                             required>
                             <option value="">Chọn chủ đề</option>
@@ -103,12 +110,13 @@
                     </div>
                     <div>
                         <label class="block text-gray-700 mb-2">Nội dung tin nhắn <span
-                                class="text-red-500">*</span></label><textarea rows="6"
-                            placeholder="Vui lòng mô tả chi tiết yêu cầu của bạn..."
+                                class="text-red-500">*</span>
+                        </label>
+                        <textarea rows="6" placeholder="Vui lòng mô tả chi tiết yêu cầu của bạn..." name="noi_dung"
                             class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0f4c81] resize-none"
                             required></textarea>
                     </div>
-                    <button type="submit"
+                    <button type="submit" name="gui_lien_he" value="1"
                         class="w-full py-3 bg-accent text-white rounded-lg hover:bg-[#e68a2e] transition-colors font-bold">
                         Gửi yêu cầu
                     </button>
@@ -122,77 +130,24 @@
             Câu hỏi thường gặp (FAQ)
         </h2>
         <div class="max-w-3xl mx-auto space-y-4">
+            <?php if(isset($list_faq) && count($list_faq) > 0): ?>
+            <?php foreach($list_faq as $faq): ?>
+            <?php if($faq['an_hien'] == 1): ?>
             <div class="border border-gray-200 rounded-lg overflow-hidden">
-                <button onclick="toggleFaq(1)"
+                <button onclick="toggleFaq(<?php echo $faq['id']; ?>)"
                     class="w-full px-6 py-4 flex items-center justify-between bg-white hover:bg-gray-50 text-left transition-colors">
-                    <span class="text-gray-900 pr-4 font-medium">Làm thế nào để đặt tour du lịch?</span><i id="icon-1"
-                        data-lucide="chevron-down" class="w-5 h-5 text-primary transition-transform"></i>
+                    <span class="text-gray-900 pr-4 font-medium"><?php echo htmlspecialchars($faq['cau_hoi']); ?></span>
+                    <i id="icon-<?php echo $faq['id']; ?>" data-lucide="chevron-down" class="w-5 h-5 text-primary transition-transform flex-shrink-0"></i>
                 </button>
-                <div id="faq-1" class="hidden px-6 py-4 bg-gray-50 border-t border-gray-200">
-                    <p class="text-gray-600 leading-relaxed">
-                        Bạn có thể đặt tour trực tiếp trên website bằng cách chọn tour
-                        yêu thích, điền thông tin và thanh toán. Hoặc liên hệ hotline
-                        1900 XXXX để được tư vấn và đặt tour qua điện thoại.
-                    </p>
+                <div id="faq-<?php echo $faq['id']; ?>" class="hidden px-6 py-4 bg-gray-50 border-t border-gray-200">
+                    <p class="text-gray-600 leading-relaxed"><?php echo htmlspecialchars($faq['tra_loi']); ?></p>
                 </div>
             </div>
-            <div class="border border-gray-200 rounded-lg overflow-hidden">
-                <button onclick="toggleFaq(2)"
-                    class="w-full px-6 py-4 flex items-center justify-between bg-white hover:bg-gray-50 text-left transition-colors">
-                    <span class="text-gray-900 pr-4 font-medium">Chính sách hủy và hoàn tiền như thế nào?</span><i
-                        id="icon-2" data-lucide="chevron-down" class="w-5 h-5 text-primary transition-transform"></i>
-                </button>
-                <div id="faq-2" class="hidden px-6 py-4 bg-gray-50 border-t border-gray-200">
-                    <p class="text-gray-600 leading-relaxed">
-                        Hủy trước 15 ngày: hoàn 80% giá trị tour. Hủy trước 7-14 ngày:
-                        hoàn 50%. Hủy trong vòng 7 ngày: không hoàn tiền. Các trường hợp
-                        đặc biệt sẽ được xem xét riêng.
-                    </p>
-                </div>
-            </div>
-            <div class="border border-gray-200 rounded-lg overflow-hidden">
-                <button onclick="toggleFaq(3)"
-                    class="w-full px-6 py-4 flex items-center justify-between bg-white hover:bg-gray-50 text-left transition-colors">
-                    <span class="text-gray-900 pr-4 font-medium">Tôi có thể thanh toán bằng những hình thức
-                        nào?</span><i id="icon-3" data-lucide="chevron-down"
-                        class="w-5 h-5 text-primary transition-transform"></i>
-                </button>
-                <div id="faq-3" class="hidden px-6 py-4 bg-gray-50 border-t border-gray-200">
-                    <p class="text-gray-600 leading-relaxed">
-                        Chúng tôi chấp nhận thanh toán qua thẻ tín dụng/ghi nợ (Visa,
-                        MasterCard), chuyển khoản ngân hàng, ví điện tử (MoMo, ZaloPay,
-                        VNPay), và thanh toán tại văn phòng.
-                    </p>
-                </div>
-            </div>
-            <div class="border border-gray-200 rounded-lg overflow-hidden">
-                <button onclick="toggleFaq(4)"
-                    class="w-full px-6 py-4 flex items-center justify-between bg-white hover:bg-gray-50 text-left transition-colors">
-                    <span class="text-gray-900 pr-4 font-medium">Tour có bao gồm bảo hiểm du lịch không?</span><i
-                        id="icon-4" data-lucide="chevron-down" class="w-5 h-5 text-primary transition-transform"></i>
-                </button>
-                <div id="faq-4" class="hidden px-6 py-4 bg-gray-50 border-t border-gray-200">
-                    <p class="text-gray-600 leading-relaxed">
-                        Có, tất cả các tour của chúng tôi đều bao gồm bảo hiểm du lịch
-                        cơ bản. Khách hàng có thể mua thêm gói bảo hiểm nâng cao nếu
-                        muốn.
-                    </p>
-                </div>
-            </div>
-            <div class="border border-gray-200 rounded-lg overflow-hidden">
-                <button onclick="toggleFaq(5)"
-                    class="w-full px-6 py-4 flex items-center justify-between bg-white hover:bg-gray-50 text-left transition-colors">
-                    <span class="text-gray-900 pr-4 font-medium">Tôi cần chuẩn bị gì cho chuyến đi?</span><i id="icon-5"
-                        data-lucide="chevron-down" class="w-5 h-5 text-primary transition-transform"></i>
-                </button>
-                <div id="faq-5" class="hidden px-6 py-4 bg-gray-50 border-t border-gray-200">
-                    <p class="text-gray-600 leading-relaxed">
-                        Tùy vào từng tour, chúng tôi sẽ gửi email thông tin chi tiết về
-                        hành lý cần mang, giấy tờ cần thiết, và các lưu ý quan trọng.
-                        Vui lòng kiểm tra email sau khi đặt tour.
-                    </p>
-                </div>
-            </div>
+            <?php endif; ?>
+            <?php endforeach; ?>
+            <?php else: ?>
+            <p class="text-center text-gray-400 py-8">Chưa có câu hỏi nào.</p>
+            <?php endif; ?>
         </div>
     </div>
 
@@ -216,3 +171,20 @@
         </div>
     </div>
 </div>
+
+<script>
+function toggleFaq(id) {
+    const content = document.getElementById('faq-' + id);
+    const icon    = document.getElementById('icon-' + id);
+
+    if (content.classList.contains('hidden')) {
+        // Mở
+        content.classList.remove('hidden');
+        icon.style.transform = 'rotate(180deg)';
+    } else {
+        // Đóng
+        content.classList.add('hidden');
+        icon.style.transform = 'rotate(0deg)';
+    }
+}
+</script>
